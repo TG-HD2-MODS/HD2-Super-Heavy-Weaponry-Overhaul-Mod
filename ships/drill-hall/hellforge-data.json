@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "patches": [
+    { "package": "tg/drill_hall/rooms", "load": "request", "resources": [
+        {"texture": "textures/Ceiling_albedo.png", "name": "tg/drill_hall/Ceiling_albedo", "format": "bc1"},
+        {"texture": "textures/Ceiling_mra.png", "name": "tg/drill_hall/Ceiling_mra", "format": "bc1"},
+        {"texture": "textures/Ceiling_normal.png", "name": "tg/drill_hall/Ceiling_normal", "format": "bc5"},
+        {"type": "material", "copy": "0xCCCD68522D7E714E", "name": "tg/drill_hall/m_Ceiling", "textures": {"0xAC652E43": "tg/drill_hall/Ceiling_albedo", "0x756F6FA6": "tg/drill_hall/Ceiling_mra", "0xCAED6CD6": "tg/drill_hall/Ceiling_normal"}},
+        {"texture": "textures/Floor_albedo.png", "name": "tg/drill_hall/Floor_albedo", "format": "bc1"},
+        {"texture": "textures/Floor_mra.png", "name": "tg/drill_hall/Floor_mra", "format": "bc1"},
+        {"texture": "textures/Floor_normal.png", "name": "tg/drill_hall/Floor_normal", "format": "bc5"},
+        {"type": "material", "copy": "0xCCCD68522D7E714E", "name": "tg/drill_hall/m_Floor", "textures": {"0xAC652E43": "tg/drill_hall/Floor_albedo", "0x756F6FA6": "tg/drill_hall/Floor_mra", "0xCAED6CD6": "tg/drill_hall/Floor_normal"}},
+        {"texture": "textures/Mark_albedo.png", "name": "tg/drill_hall/Mark_albedo", "format": "bc1"},
+        {"texture": "textures/Mark_mra.png", "name": "tg/drill_hall/Mark_mra", "format": "bc1"},
+        {"texture": "textures/Mark_normal.png", "name": "tg/drill_hall/Mark_normal", "format": "bc5"},
+        {"type": "material", "copy": "0xCCCD68522D7E714E", "name": "tg/drill_hall/m_Mark", "textures": {"0xAC652E43": "tg/drill_hall/Mark_albedo", "0x756F6FA6": "tg/drill_hall/Mark_mra", "0xCAED6CD6": "tg/drill_hall/Mark_normal"}},
+        {"texture": "textures/Trim_albedo.png", "name": "tg/drill_hall/Trim_albedo", "format": "bc1"},
+        {"texture": "textures/Trim_mra.png", "name": "tg/drill_hall/Trim_mra", "format": "bc1"},
+        {"texture": "textures/Trim_normal.png", "name": "tg/drill_hall/Trim_normal", "format": "bc5"},
+        {"type": "material", "copy": "0xCCCD68522D7E714E", "name": "tg/drill_hall/m_Trim", "textures": {"0xAC652E43": "tg/drill_hall/Trim_albedo", "0x756F6FA6": "tg/drill_hall/Trim_mra", "0xCAED6CD6": "tg/drill_hall/Trim_normal"}},
+        {"texture": "textures/Wall_albedo.png", "name": "tg/drill_hall/Wall_albedo", "format": "bc1"},
+        {"texture": "textures/Wall_mra.png", "name": "tg/drill_hall/Wall_mra", "format": "bc1"},
+        {"texture": "textures/Wall_normal.png", "name": "tg/drill_hall/Wall_normal", "format": "bc5"},
+        {"type": "material", "copy": "0xCCCD68522D7E714E", "name": "tg/drill_hall/m_Wall", "textures": {"0xAC652E43": "tg/drill_hall/Wall_albedo", "0x756F6FA6": "tg/drill_hall/Wall_mra", "0xCAED6CD6": "tg/drill_hall/Wall_normal"}},
+        {"model": "models/hall.glb", "name": "tg/drill_hall/hall", "materials": {"Ceiling": "tg/drill_hall/m_Ceiling", "Floor": "tg/drill_hall/m_Floor", "Mark": "tg/drill_hall/m_Mark", "Trim": "tg/drill_hall/m_Trim", "Wall": "tg/drill_hall/m_Wall"}}
+    ] }
+  ]
+}

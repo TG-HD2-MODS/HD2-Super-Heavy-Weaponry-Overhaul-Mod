@@ -1,0 +1,36 @@
+ship 1
+name Drill Hall
+about One big hall: the smallest ship there can be, to copy for your own.
+package tg/drill_hall/rooms
+
+# >>> rooms (written by ship.py)
+look tg/drill_hall/hall
+solid 0 20 -0.25 20.5 20.5 0.25
+solid 0 20 10.25 20.5 20.5 0.25
+solid -20.25 20 5 0.25 20 5
+solid 20.25 20 5 0.25 20 5
+solid 0 -0.25 5 20 0.25 5
+solid 0 40.25 5 20 0.25 5
+solid -10 12 5 0.6 0.6 5
+solid 10 12 5 0.6 0.6 5
+solid -10 28 5 0.6 0.6 5
+solid 10 28 5 0.6 0.6 5
+spawn 0 6 0
+station war_table 0 20 0
+station armory -13 20 0
+station ship_management 13 20 0
+station loadout 0 32 0
+hellpod -6 36 0
+hellpod -2 36 0
+hellpod 2 36 0
+hellpod 6 36 0
+lamp -13.333 6.667 8.5
+lamp -13.333 20 8.5
+lamp -13.333 33.333 8.5
+lamp 0 6.667 8.5
+lamp 0 20 8.5
+lamp 0 33.333 8.5
+lamp 13.333 6.667 8.5
+lamp 13.333 20 8.5
+lamp 13.333 33.333 8.5
+# <<< rooms

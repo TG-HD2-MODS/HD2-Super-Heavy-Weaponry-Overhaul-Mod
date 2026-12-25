@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "warbonds": [
+    {
+      "key": "ship",
+      "name": "Flagship",
+      "currency": "medals",
+      "pages": [
+        {
+          "items": [
+            {
+              "stratagem": "tg.flagship/broadside",
+              "mod": "tg.shipyard",
+              "size": [
+                1,
+                2
+              ],
+              "key": "price-medals",
+              "cost": 200,
+              "currency": "medals"
+            },
+            {
+              "stratagem": "tg.flagship/siege_shell",
+              "mod": "tg.shipyard",
+              "size": [
+                1,
+                2
+              ],
+              "key": "price-super-samples",
+              "cost": 60,
+              "currency": "super-samples"
+            },
+            {
+              "stratagem": "tg.flagship/fire_curtain",
+              "mod": "tg.shipyard",
+              "size": [
+                1,
+                2
+              ],
+              "key": "sell-fire_curtain",
+              "cost": 300,
+              "currency": "forge-credits"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "image": "card.png"
+      }
+    }
+  ]
+}

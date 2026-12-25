@@ -1,0 +1,80 @@
+{
+ "units": "meters, Z up, +Y to the bow, origin on the floor at the bridge's aft door",
+ "rooms": {
+  "hall": {
+   "x0": -20,
+   "x1": 20,
+   "y0": 0,
+   "y1": 40,
+   "floor": 0,
+   "height": 10,
+   "columns": [
+    [
+     -10,
+     12
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     -10,
+     28
+    ],
+    [
+     10,
+     28
+    ]
+   ]
+  }
+ },
+ "stations": {
+  "spawn": [
+   0,
+   6,
+   0
+  ],
+  "war_table": [
+   0,
+   20,
+   0
+  ],
+  "armory": [
+   -13,
+   20,
+   0
+  ],
+  "ship_management": [
+   13,
+   20,
+   0
+  ],
+  "loadout": [
+   0,
+   32,
+   0
+  ]
+ },
+ "hellpods": [
+  [
+   -6,
+   36,
+   0
+  ],
+  [
+   -2,
+   36,
+   0
+  ],
+  [
+   2,
+   36,
+   0
+  ],
+  [
+   6,
+   36,
+   0
+  ]
+ ]
+}

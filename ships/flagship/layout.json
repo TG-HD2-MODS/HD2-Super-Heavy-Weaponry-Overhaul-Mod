@@ -1,0 +1,354 @@
+{
+ "units": "meters, Z up, +Y to the bow, origin on the floor at the bridge's aft door",
+ "rooms": {
+  "bridge": {
+   "x0": -20,
+   "x1": 20,
+   "y0": 0,
+   "y1": 36,
+   "floor": 0,
+   "height": 14
+  },
+  "concourse": {
+   "x0": -12,
+   "x1": 12,
+   "y0": -90,
+   "y1": 0,
+   "floor": 0,
+   "height": 16
+  },
+  "armory": {
+   "x0": -46,
+   "x1": -14,
+   "y0": -40,
+   "y1": -8,
+   "floor": 0,
+   "height": 10
+  },
+  "engineering": {
+   "x0": 14,
+   "x1": 46,
+   "y0": -40,
+   "y1": -8,
+   "floor": 0,
+   "height": 14
+  },
+  "barracks": {
+   "x0": -46,
+   "x1": -14,
+   "y0": -84,
+   "y1": -52,
+   "floor": 0,
+   "height": 10
+  },
+  "trophy_hall": {
+   "x0": 14,
+   "x1": 46,
+   "y0": -84,
+   "y1": -52,
+   "floor": 0,
+   "height": 10
+  },
+  "hellpod_bay": {
+   "x0": -28,
+   "x1": 28,
+   "y0": -146,
+   "y1": -92,
+   "floor": -4,
+   "height": 22
+  },
+  "hangar": {
+   "x0": -45,
+   "x1": 45,
+   "y0": -270,
+   "y1": -150,
+   "floor": -4,
+   "height": 28
+  },
+  "gun_deck_port": {
+   "x0": -70,
+   "x1": -48,
+   "y0": -262,
+   "y1": -158,
+   "floor": -4,
+   "height": 14
+  },
+  "gun_deck_starboard": {
+   "x0": 48,
+   "x1": 70,
+   "y0": -262,
+   "y1": -158,
+   "floor": -4,
+   "height": 14
+  },
+  "briefing": {
+   "x0": -62,
+   "x1": -22,
+   "y0": -4,
+   "y1": 36,
+   "floor": 0,
+   "height": 12
+  },
+  "war_council": {
+   "x0": 22,
+   "x1": 62,
+   "y0": -4,
+   "y1": 36,
+   "floor": 0,
+   "height": 12
+  },
+  "firing_range": {
+   "x0": -96,
+   "x1": -48,
+   "y0": -40,
+   "y1": -8,
+   "floor": 0,
+   "height": 10
+  },
+  "cryo_bay": {
+   "x0": -92,
+   "x1": -48,
+   "y0": -84,
+   "y1": -52,
+   "floor": 0,
+   "height": 10
+  },
+  "workshop": {
+   "x0": 48,
+   "x1": 92,
+   "y0": -40,
+   "y1": -8,
+   "floor": 0,
+   "height": 12
+  },
+  "broadcast": {
+   "x0": 48,
+   "x1": 92,
+   "y0": -84,
+   "y1": -52,
+   "floor": 0,
+   "height": 12
+  }
+ },
+ "doors": [
+  {
+   "from": "bridge",
+   "to": "concourse",
+   "x": 0,
+   "y": 0,
+   "floor": 0,
+   "width": 8,
+   "height": 6,
+   "wall_along": "x"
+  },
+  {
+   "from": "concourse",
+   "to": "armory",
+   "x": -13,
+   "y": -24,
+   "floor": 0,
+   "width": 8,
+   "height": 6,
+   "wall_along": "y"
+  },
+  {
+   "from": "concourse",
+   "to": "engineering",
+   "x": 13,
+   "y": -24,
+   "floor": 0,
+   "width": 8,
+   "height": 6,
+   "wall_along": "y"
+  },
+  {
+   "from": "concourse",
+   "to": "barracks",
+   "x": -13,
+   "y": -68,
+   "floor": 0,
+   "width": 8,
+   "height": 6,
+   "wall_along": "y"
+  },
+  {
+   "from": "concourse",
+   "to": "trophy_hall",
+   "x": 13,
+   "y": -68,
+   "floor": 0,
+   "width": 8,
+   "height": 6,
+   "wall_along": "y"
+  },
+  {
+   "from": "concourse",
+   "to": "hellpod_bay",
+   "x": 0,
+   "y": -91,
+   "floor": 0,
+   "width": 14,
+   "height": 8,
+   "wall_along": "x"
+  },
+  {
+   "from": "hellpod_bay",
+   "to": "hangar",
+   "x": 0,
+   "y": -148,
+   "floor": -4,
+   "width": 16,
+   "height": 9,
+   "wall_along": "x"
+  },
+  {
+   "from": "hangar",
+   "to": "gun_deck_port",
+   "x": -46.5,
+   "y": -210,
+   "floor": -4,
+   "width": 10,
+   "height": 6,
+   "wall_along": "y"
+  },
+  {
+   "from": "hangar",
+   "to": "gun_deck_starboard",
+   "x": 46.5,
+   "y": -210,
+   "floor": -4,
+   "width": 10,
+   "height": 6,
+   "wall_along": "y"
+  },
+  {
+   "from": "bridge",
+   "to": "briefing",
+   "x": -21,
+   "y": 2.8,
+   "floor": 0,
+   "width": 4,
+   "height": 4.4,
+   "wall_along": "y"
+  },
+  {
+   "from": "bridge",
+   "to": "war_council",
+   "x": 21,
+   "y": 2.8,
+   "floor": 0,
+   "width": 4,
+   "height": 4.4,
+   "wall_along": "y"
+  },
+  {
+   "from": "armory",
+   "to": "firing_range",
+   "x": -47,
+   "y": -24,
+   "floor": 0,
+   "width": 8,
+   "height": 6,
+   "wall_along": "y"
+  },
+  {
+   "from": "barracks",
+   "to": "cryo_bay",
+   "x": -47,
+   "y": -68,
+   "floor": 0,
+   "width": 8,
+   "height": 6,
+   "wall_along": "y"
+  },
+  {
+   "from": "engineering",
+   "to": "workshop",
+   "x": 47,
+   "y": -24,
+   "floor": 0,
+   "width": 8,
+   "height": 5,
+   "wall_along": "y"
+  },
+  {
+   "from": "trophy_hall",
+   "to": "broadcast",
+   "x": 47,
+   "y": -68,
+   "floor": 0,
+   "width": 8,
+   "height": 6,
+   "wall_along": "y"
+  }
+ ],
+ "stations": {
+  "spawn": [
+   0,
+   4,
+   0
+  ],
+  "war_table": [
+   0,
+   10.8,
+   0
+  ],
+  "armory": [
+   -27.8,
+   -24,
+   0
+  ],
+  "ship_management": [
+   30,
+   -12.4,
+   0.25
+  ],
+  "stratagem_loadout": [
+   0,
+   -104.8,
+   -4
+  ]
+ },
+ "hellpods": [
+  [
+   -11,
+   -110,
+   -4
+  ],
+  [
+   11,
+   -110,
+   -4
+  ],
+  [
+   -11,
+   -119,
+   -4
+  ],
+  [
+   11,
+   -119,
+   -4
+  ],
+  [
+   -11,
+   -128,
+   -4
+  ],
+  [
+   11,
+   -128,
+   -4
+  ],
+  [
+   -11,
+   -137,
+   -4
+  ],
+  [
+   11,
+   -137,
+   -4
+  ]
+ ]
+}
