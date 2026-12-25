@@ -1,5 +1,5 @@
 /* What is worn on the back and what a booster does, for this machine's own Helldiver: less damage at the price of a slower sprint,
- * and blasts and recoil that shake it less. */
+ * and blasts and recoil that shake it less. A vehicle with seats of ours does not hurt itself. */
 #include "works.h"
 
 #define CHECK_EVERY 0.25f
@@ -71,6 +71,7 @@ void GuardTick(HfMod* mod, float dt)
 void GuardDamage(HfMod* mod, HfDamagePreEvent* e)
 {
     (void)mod;
+    if (e->damage.amount > 0 && (SeatsSameVehicle(e->damage.target, e->damage.dealer) || SeatsSameVehicle(e->damage.target, e->damage.owner))) { e->cancel = 1; return; }
     if (g_body == 0 || e->damage.target != g_body || e->damage.amount <= 0) return; /* -1 kills, and still does */
     float share = g_share * (e->damage.kind == 4 ? g_blast : 1.0f);
     if (share < 1.0f) e->damage.amount = (int32_t)ceilf((float)e->damage.amount * share);

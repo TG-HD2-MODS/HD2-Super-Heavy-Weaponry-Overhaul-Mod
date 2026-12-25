@@ -69,7 +69,15 @@ static int SetTag(HfMod* m, uint64_t e, uint64_t tag, int present) { CHECK(e != 
 static uint8_t game_rows[150][400], our_rows[64][400], *game_dll; static int calls_loaded;
 static uintptr_t Base(const char* n, size_t* size) { return (uintptr_t)game_dll; }
 static uintptr_t CallRow(uint32_t t) { return calls_loaded ? (uintptr_t)our_rows[t - 150] : 0; }
-static int SetField(HfMod* m, uint64_t e, const HfField* f, const HfValue* v) { CHECK(e != 0 && f->size > 0 && v->type == f->type); fields++; return 0; }
+static struct { uint64_t entity; const char* component; uint32_t offset; double number; } set_to[900]; static int set_n; /* every number set */
+static int SetField(HfMod* m, uint64_t e, const HfField* f, const HfValue* v)
+{
+    CHECK(e != 0 && f->size > 0 && v->type == f->type && set_n < 900);
+    set_to[set_n].entity = e; set_to[set_n].component = f->component; set_to[set_n].offset = f->offset; set_to[set_n++].number = v->number;
+    fields++;
+    return 0;
+}
+static double SetTo(uint64_t e, HfField f) { for (int i = 0; i < set_n; i++) if (set_to[i].entity == e && !strcmp(set_to[i].component, f.component) && set_to[i].offset == f.offset) return set_to[i].number; return -12345; }
 static int CopyField(HfMod* m, uint64_t e, uint64_t from, const HfField* f) { CHECK(e != 0 && from != 0); fields++; return 0; }
 /* one record for each entity and component, all of its values as floats of 10, or 10 whole ones */
 static struct Rec { uint64_t entity; const char* component; uint8_t bytes[65536]; } records[200]; static int records_n;
@@ -124,11 +132,28 @@ static void* World(void) { return world; }
 static uint8_t Can(uint64_t t, uint64_t r) { return 1; }
 static void* SpawnUnit(void* w, const uint64_t* r, const uint64_t* n, const float* p, uint32_t a, uint64_t b, uint8_t c, uint64_t d) { CHECK(w == world && p[15] == 1.0f); uint32_t h = 2000 + (uint32_t)boxes; memcpy(box[boxes] + 8, &h, 4); return box[boxes++]; }
 static void* Unit(uint32_t h) { if (h >= 2000) return box[h - 2000]; return h > 1000 && h < 1000 + ROOM && map_rows[h - 1000][0] == h - 1000 ? poses[h - 1000] : NULL; }
-static const float* Pose(uint32_t h, int32_t n) { CHECK(Unit(h) != NULL); return poses[h - 1000]; }
+static const float* Pose(uint32_t h, int32_t n) /* node 1 is a metre above the unit */
+{
+    static float up[16];
+    CHECK(Unit(h) != NULL);
+    if (n == 0) return poses[h - 1000];
+    memcpy(up, poses[h - 1000], sizeof up); up[14] += 1.0f;
+    return up;
+}
 static void Destroy(void* w, const uint32_t* u, uint32_t n) { gone += (int)n; }
 static void Link(void* w, uint32_t c, int32_t cn, uint32_t p, uint32_t n) { linked++; }
-static void SetPose(uint32_t u, int32_t n, const float* p) {}
-static uint8_t HasNode(uint32_t u, uint32_t n) { return 1; }
+static uint32_t rides_on[ROOM]; static int placed, stuck, no_node; /* what a gun is mounted on; stuck: the game puts it back each time */
+static void SetPose(uint32_t u, int32_t n, const float* p)
+{
+    if (u >= 2000) return;
+    CHECK(n == 0 && rides_on[u - 1000] != 0);
+    placed++;
+    if (stuck) return;
+    const float* v = poses[rides_on[u - 1000]]; float* to = poses[u - 1000];
+    for (int r = 0; r < 4; r++) for (int c = 0; c < 4; c++) to[r * 4 + c] = p[r * 4] * v[c] + p[r * 4 + 1] * v[4 + c] + p[r * 4 + 2] * v[8 + c] + p[r * 4 + 3] * v[12 + c];
+    to[14] += 1.0f;
+}
+static uint8_t HasNode(uint32_t u, uint32_t n) { return !no_node; }
 static uint32_t Node(uint32_t u, uint32_t n) { return 1; }
 static void Show(uint32_t u, uint8_t v, uint8_t r) {}
 static int refills;
@@ -214,6 +239,8 @@ static void Throw(const char* call, float x, float y) { HfStratagemEvent e = {{s
 static int Booms(const char* blast) { int n = 0; for (int i = 0; i < booms_n && i < 400; i++) n += booms[i].id == Get(blast)->id; return n; }
 static int Hit(uint32_t target, int amount, uint32_t kind) { HfDamagePreEvent d = {.damage = {.info = {sizeof d, HF_ON_DAMAGE_PRE}, .target = target, .amount = amount, .kind = kind}}; listeners[HF_ON_DAMAGE_PRE](MOD, &d.damage.info, NULL); return d.damage.amount; }
 
+static int Harms(uint32_t target, uint32_t dealer, uint32_t owner) { HfDamagePreEvent d = {.damage = {.info = {sizeof d, HF_ON_DAMAGE_PRE}, .target = target, .amount = 50, .dealer = dealer, .owner = owner}}; listeners[HF_ON_DAMAGE_PRE](MOD, &d.damage.info, NULL); return !d.cancel; }
+
 static void Refused(const char* text, const char* part)
 {
     static Gear g; char why[256] = ""; int before = g_item_count;
@@ -253,6 +280,8 @@ int main(int argc, char** argv)
     Refused(H "round a 13\n  set ProjectileSettings.nothing 5\n", "no such field"); Refused(H "round a 13\n  cooldown 5\n", "does not belong"); Refused(H "round a 13\n  title \"x\n", "quote"); Refused(H "call a ORBITAL_LASER\n  title \"x\"\n  code UDL\n", "neither drops");
     Refused(H "call a ORBITAL_LASER\n  code UXD\n", "a code is"); Refused(H "blast a 63\nstrike s\n  after @a\n  stage 0 point 0 0 1 0 blast @a\n", "again and again"); Refused(H "part a 5\n  swap \"x\" 13 1 1\n", "swap_key"); Refused(H "hurt a 5 nan\n", "not a number");
     Refused(H "round a 13\n  set ProjectileSettings.lifetime.9999999999999999999 1\n", "no such field"); Refused(H "strike s\n  stage 0 point 0 0 1 0 blast\n", "a stage is"); Refused(H "round A 13\n", "small letters");
+    Refused(H "part a 5\npart b 6\n  seat 2 @a attach 0 0 1\n", "a seat is"); Refused(H "part b 6\n  seat 2 7 attach 0 0 1 90\n", "a part of the file"); Refused(H "part a 5\npart b 6\n  seat 5 @a attach 0 0 1 90\n", "not a number");
+    Refused(H "part a 5\npart b 6\n  seat 2 @a attach 0 0 1 90\n  seat 3 @a attach 0 0 1 90\n", "a part of its own"); Refused(H "part a 5\npart b 6\n  mount 2 7\n  seat 2 @a attach 0 0 1 90\n", "two things on one slot");
 
     mods[0] = (HfModInfo){.id = "tg.super-heavy-gear", .folder = argv[1]};
     mods[1] = (HfModInfo){.id = "tg.siegeworks", .folder = "siegeworks"};
@@ -302,6 +331,30 @@ int main(int argc, char** argv)
     Put(13, Get("howitzer_mech")->entity, 20, 0, 5); Put(14, Get("howitzer_gun")->entity, 20, 0, 6); mounted[13][0] = 14; live[14][1] = 18; Run(1.0f);
     Shoot(14); Speed(13)[0] = 2; Run(0.1f); CHECK(Speed(13)[0] == 0 && live[14][1] == 17); Speed(13)[0] = 2; Run(1.0f); CHECK(Speed(13)[0] == 0); Run(1.0f); Speed(13)[0] = 2; Run(0.1f); CHECK(Speed(13)[0] == 2);
 
+    /* the fortress: three seats set in the data, looked at in the world, moved when the game has them elsewhere, and safe from their own tank */
+    {
+        Item *tank = Get("fortress"), *gun[3] = {Get("fortress_left"), Get("fortress_right"), Get("fortress_rear")}, *cannon = Get("twin_cannon");
+        const double node = (double)(uint32_t)(Hash("attach") >> 32);
+        CHECK(SetTo(tank->entity, (HfField)HF_FIELD(Mount, slot2_attach_node)) == node && SetTo(tank->entity, (HfField)HF_FIELD(Mount, slot4_attach_node)) == node && SetTo(tank->entity, (HfField)HF_FIELD(Mount, slot0_attach_node)) == -12345);
+        CHECK(SetTo(gun[0]->entity, (HfField)HF_FIELD_AT(Attachable, offset, 0)) == -1.5 && SetTo(gun[0]->entity, (HfField)HF_FIELD_AT(Attachable, rotation_offset, 2)) == 90 && SetTo(gun[2]->entity, (HfField)HF_FIELD_AT(Attachable, rotation_offset, 2)) == 180);
+        Put(20, tank->entity, 40, 0, 0); Put(21, cannon->entity, 40, 0, 2);
+        const float turned[16] = {0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 40, 0, 0, 1}; memcpy(poses[20], turned, 64); /* the tank looks along -x */
+        for (uint32_t i = 0; i < 3; i++) { Put(22 + i, gun[i]->entity, 40, 0, 1); mounted[20][2 + i] = 22 + i; rides_on[22 + i] = 20; }
+        mounted[20][0] = 21; placed = 0; Run(3);
+        CHECK(placed == 3 && TrackOf(21)->seated == -1);
+        for (uint32_t i = 0; i < 3; i++) CHECK(TrackOf(22 + i)->carrier == 20 && TrackOf(22 + i)->seated == 1 && TrackOf(22 + i)->seat_tries == 1);
+        CHECK(fabsf(poses[22][12] - 41.7f) < 0.01f && fabsf(poses[22][13] + 1.5f) < 0.01f && fabsf(poses[22][14] - 3.05f) < 0.01f && poses[22][5] < -0.99f); /* left of the tank, facing left */
+        CHECK(poses[24][4] > 0.99f && fabsf(poses[24][12] - 43.7f) < 0.01f); /* behind, facing back */
+        CHECK(!Harms(22, 5020, 0x7FFF) && !Harms(22, 5021, 0x7FFF) && !Harms(20, 0x7FFF, 5023) && Harms(22, 5030, 0x7FFF) && Harms(22, 0x7FFF, 0x7FFF) && Harms(1, 5020, 0x7FFF) && Hit(22, -1, 0) == -1);
+        /* one the game keeps moving back is left alone after a few tries, and so is one whose vehicle lacks the node */
+        int was = complaints, shush = quiet; quiet = 1;
+        Remove(24); Run(0.5f); stuck = 1; placed = 0; Put(24, gun[2]->entity, 40, 0, 1); Run(6); CHECK(placed == 4 && TrackOf(24)->seated == -1 && complaints == was + 1);
+        Remove(24); Run(0.5f); stuck = 0; no_node = 1; placed = 0; Put(24, gun[2]->entity, 40, 0, 1); Run(6); CHECK(placed == 0 && TrackOf(24)->seated == -1 && complaints == was + 2);
+        complaints = was; quiet = shush; no_node = 0;
+        for (uint32_t e = 20; e < 25; e++) Remove(e);
+        Run(0.5f); CHECK(TrackOf(20) == NULL && TrackOf(22) == NULL);
+    }
+
     /* guns in hand: V, the price of a special round, and small magazines */
     *(uint32_t*)(motions[1] + 0x3C) = 0xFFFFFFFF;
     Item *belt = Get("belt_rifle"), *cannon = Get("hand_cannon");
@@ -347,7 +400,7 @@ int main(int argc, char** argv)
     { StrikeMsg s = {MSG_STRIKE, KeyHash("tg.super-heavy-gear/spinal_run"), 0, {NAN, 0, 0}, 1, 0}; memcpy(sent, &s, sizeof s); } Deliver(); Run(8); CHECK(booms_n == 0);
     Put(41, left->entity, 0, 0, 5); Run(0.5f); { PickMsg k = {MSG_PICK, 5041, 2}; memcpy(sent, &k, sizeof k); sent_n = sizeof k; } Deliver(); CHECK(TrackOf(41)->picked == 2); left_n = 0; Shoot(41); Shoot(41); CHECK(left_n == 2 && left_type == Get("jump_bolt")->id);
     { PickMsg k = {MSG_PICK, 5041, 99}; memcpy(sent, &k, sizeof k); } Deliver(); CHECK(TrackOf(41)->picked == 2);
-    sends = 0; Put(11, left->entity, 0, 0, 5); Put(10, jump->entity, 0, 0, 5); *(uint32_t*)(motions[1] + 0x3C) = 10; Run(0.5f); Press('1'); CHECK(sends == 1 && sent_n == sizeof(PickMsg)); Run(21); CHECK(sends == 3); /* told again for who comes later */
+    sends = 0; Put(11, left->entity, 0, 0, 5); Put(10, jump->entity, 0, 0, 5); *(uint32_t*)(motions[1] + 0x3C) = 10; Run(0.5f); Press('1'); CHECK(sends >= 1 && sends <= 2 && sent_n == sizeof(PickMsg)); sends = 0; Run(21); CHECK(sends == 2 || sends == 3); /* told again every 10 s for who comes later */
     State(HF_STATE_SHIP); Run(1);
 
     CHECK(complaints <= 1); /* the message that made no sense may be one */

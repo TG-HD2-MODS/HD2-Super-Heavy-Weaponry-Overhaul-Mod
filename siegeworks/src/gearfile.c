@@ -216,6 +216,17 @@ static int Property(Line* l, Item* it)
         it->mounts[it->mounts_n].slot = (uint32_t)v;
         return Reference(l, 2, "ENTITY", &it->mounts[it->mounts_n++].ref);
     }
+    if (IS("seat", OF(K_PART)))
+    {
+        if (WRONG) return 0;
+        if (l->n != 8) return Refuse(l, "a seat is: seat SLOT @PART NODE X Y Z TURN, not", w);
+        if (it->mounts_n == MAX_MOUNTS) return Refuse(l, "too many mounts on", it->key);
+        Mounted* m = &it->mounts[it->mounts_n++];
+        m->seat = 1;
+        if (!Number(l, 1, 0, 4, &v) || !Reference(l, 2, "ENTITY", &m->ref) || !Text(l, 3, m->node, sizeof m->node) || !Floats(l, 4, 3, -50, 50, m->at) || !Floats(l, 7, 1, -360, 360, &m->turn)) return 0;
+        m->slot = (uint32_t)v;
+        return m->ref.item != NULL && m->ref.item->kind == K_PART ? 1 : Refuse(l, "a seat takes a part of the file, not", l->word[2]);
+    }
     if (IS("flies", OF(K_PART))) return !WRONG && Reference(l, 1, "BEHAVIOUR", &it->flies);
     if (IS("flight", OF(K_FLIGHT)))
     {
@@ -327,9 +338,27 @@ static int Open(Line* l, Kind kind, const char* base, Item** out)
     return 1;
 }
 
+/* Where a seat sits is kept in its part, so a part can be one seat only. */
+static int Seats(Line* l, const Item* it)
+{
+    int seats = 0;
+    for (int i = 0; i < it->mounts_n; i++)
+    {
+        const Mounted* m = &it->mounts[i];
+        for (int k = 0; k < i; k++) if (it->mounts[k].slot == m->slot) return Refuse(l, "two things on one slot of", it->key);
+        seats += m->seat;
+        for (int n = l->first; m->seat && n < g_item_count; n++)
+            for (int k = 0; k < g_items[n]->mounts_n; k++)
+                if (&g_items[n]->mounts[k] != m && g_items[n]->mounts[k].ref.item == m->ref.item) return Refuse(l, "each seat needs a part of its own, and there are two of", m->ref.item->key);
+    }
+    for (int i = 0; seats > 0 && i < it->mounts_n; i++) if (it->mounts[i].ref.item != NULL) it->mounts[i].ref.item->crewed = 1;
+    return 1;
+}
+
 static int Complete(Line* l, const Item* it)
 {
     l->at = it->line;
+    if (!Seats(l, it)) return 0;
     if (it->kind == K_CALL && it->runs.item == NULL && it->drops_n == 0) return Refuse(l, "this call neither drops nor runs anything:", it->key);
     if (it->kind == K_CALL && (it->title[0] == 0 || it->code[0] == 0)) return Refuse(l, "a title or a code is missing on", it->key);
     if (it->kind == K_GUN && it->title[0] == 0) return Refuse(l, "a title is missing on", it->key);

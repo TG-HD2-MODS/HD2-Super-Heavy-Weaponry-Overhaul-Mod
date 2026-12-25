@@ -71,6 +71,7 @@ A field is a record and its field, such as `WeaponMagazine.capacity`. The third 
 | Line | |
 |---|---|
 | `mount SLOT PART` | puts an arm, turret or cannon on a vehicle |
+| `seat SLOT PART NODE X Y Z TURN` | an extra seat: a manned gun on a slot the game leaves empty. See below |
 | `beams BEAM` | the beam it fires |
 | `flies PLAN` | an aircraft's flight plan, or how its gun aims |
 | `model ENTITY` | the model of another entity, for aircraft. Ground vehicles ignore it |
@@ -87,6 +88,23 @@ A field is a record and its field, such as `WeaponMagazine.capacity`. The third 
 | `bare` | hides its own model, when yours is on |
 
 Swapping changes the round, not the gun: give the arm the fastest rate of fire any of its weapons needs, and let `SECONDS` slow the others down. Keep the game's own weapon as the base of the arm, because the sound and muzzle flash stay.
+
+## Extra seats
+
+The number of seats a vehicle has is fixed in the game. A manned gun brings its own, so an extra seat is a manned gun that rides on the vehicle.
+
+```
+part left_gun 0xA970CBA66FBEAA11
+part my_tank TD220_BASTION_MK_XVI
+  seat 2 @left_gun attach -1.5 -1.7 2.05 90
+```
+
+- `0xA970CBA66FBEAA11` is the Heavy Machine Gun emplacement as it stands on maps, without a hellpod. Give each seat a part of its own, because its place is kept there.
+- X is to the right, Y to the front and Z up, in metres from the node. TURN is in degrees to the left: 0 looks ahead, 90 left, -90 right, 180 back. Leave about 2 by 3 m for each gun.
+- The node `attach` of the Bastion is in its middle, 1.16 m above the ground. Its roof is 2.05 m above that, from 1.2 to 4.5 m behind it and 2.1 m to each side.
+- Empty slots: 2, 3 and 4 on the Bastion, the Patriot and the Emancipator, 1 to 4 on the FRV and the Pelicans. The Maelstrom has none.
+- A vehicle with such seats and the guns on it can't hurt each other.
+- The log says for each seat how far off it was and whether it was moved to its place.
 
 ## Words for a call
 

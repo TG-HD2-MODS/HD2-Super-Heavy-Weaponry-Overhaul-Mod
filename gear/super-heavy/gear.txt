@@ -340,30 +340,55 @@ call rocket_tank_call TD220_BASTION_MK_XVI
   uses 1
   drops @rocket_tank PELICAN_TRANSPORT
 
-# The land fortress: seats cannot be added to a vehicle, so the Maelstrom's side mounts carry guns the crew has already.
-part fortress_side 0x8AFF7F0793A5BCED
-  title "Side Battery"
-  set ProjectileWeapon.projectile @ac30
-  set WeaponMagazine.capacity 400
-part fortress_front 0x3A061009AA31E9CB
+# The land fortress: a Bastion with three manned guns on the roof, each a seat of its own, next to the four the tank has.
+# The roof is 2 m above the node, 4 m wide and flat from 1.2 to 4.5 m behind it.
+part fortress_bridge 0x439F9E65C18567DA
   title "Bridge Gun"
   set ProjectileWeapon.projectile @slug
   set WeaponMagazine.capacity 1200
-part fortress TD110_MAELSTROM
+part fortress_left 0xA970CBA66FBEAA11
+  named "E/AC-30"
+  title "Left Battery"
+  about "A 30mm cannon on the left of the Land Fortress. It cannot be reloaded."
+  set ProjectileWeapon.projectile @ac30
+  scale ProjectileWeapon.fire_rate.0 0.35
+  scale ProjectileWeapon.fire_rate.1 0.35
+  scale ProjectileWeapon.fire_rate.2 0.35
+  set WeaponMagazine.capacity 250
+  scale Health.health 2
+part fortress_right 0xA970CBA66FBEAA11
+  named "E/AC-30"
+  title "Right Battery"
+  about "A 30mm cannon on the right of the Land Fortress. It cannot be reloaded."
+  set ProjectileWeapon.projectile @ac30
+  scale ProjectileWeapon.fire_rate.0 0.35
+  scale ProjectileWeapon.fire_rate.1 0.35
+  scale ProjectileWeapon.fire_rate.2 0.35
+  set WeaponMagazine.capacity 250
+  scale Health.health 2
+part fortress_rear 0xA970CBA66FBEAA11
+  named "E/MG-15"
+  title "Rear Gun"
+  about "A heavy machine gun that covers the back of the Land Fortress. It cannot be reloaded."
+  set ProjectileWeapon.projectile @slug
+  set WeaponMagazine.capacity 700
+  scale Health.health 2
+part fortress TD220_BASTION_MK_XVI
   named "TD-1000"
   title "Land Fortress"
-  about "A turret with two cannons, a bridge gun and a battery on each side."
+  about "Twin cannons, a bridge gun, and three manned guns on the roof."
   mount 0 @twin_cannon
-  mount 2 @fortress_front
-  mount 3 @fortress_side
-  mount 4 @fortress_side
+  mount 1 @fortress_bridge
+  seat 2 @fortress_left attach -1.5 -1.7 2.05 90
+  seat 3 @fortress_right attach 1.5 -1.7 2.05 -90
+  seat 4 @fortress_rear attach 0 -3.7 2.05 180
   scale Health.health 2.2
   set Health.armor 5
   scale VehicleMotion.steering_response_speed 0.35
   feeds 9 15 0.5 16
-call fortress_call TD110_MAELSTROM
+call fortress_call TD220_BASTION_MK_XVI
   title "Land Fortress"
-  about "The heaviest thing on tracks: twin cannons, a bridge gun, a battery on each side and ammo for the squad. It barely turns, and there is one for each mission."
+  about "The heaviest thing on tracks, with places for seven: the tank's four and three manned guns on its roof. It hands out ammo, barely turns, and there is one for each mission."
   code LRDRDR
   cooldown 1200
   uses 1

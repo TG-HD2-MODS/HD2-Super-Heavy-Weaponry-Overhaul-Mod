@@ -97,7 +97,7 @@ The numbers are first proposals, compared with the gear each is based on, and ch
 | [Twin-cannon siege tank](pictures/gear/siege_tank.jpg) | Tank, called down | Bastion whose cannon fires two shells side by side | Hands out ammo at its back | Steers slowly, 1 use |
 | [Rocket artillery tank](pictures/gear/rocket_tank.jpg) | Tank, called down | Bastion whose cannon fires rockets in an arc, and aims higher | - | Thin armor, no arming within 15 m |
 | [Heavy Bastion](pictures/gear/heavy_bastion.jpg) | Tank, called down | Bastion with a 203mm blast, more health and armor | - | Half the speed in loading and steering, 1 use |
-| [Land fortress](pictures/gear/fortress.jpg) | Tank, called down | Maelstrom with new guns on all four mounts | Hands out ammo | The crew it has, no new seats. Barely turns, 1 use |
+| [Land fortress](pictures/gear/fortress.jpg) | Tank, called down | Bastion with twin cannons and a bridge gun | Three more seats, each a manned gun on the roof. Hands out ammo | Barely turns, the roof guns have one load, 1 use |
 | [Shoulder-fired tank cannon](pictures/gear/tank_cannon.jpg) | Support weapon | Recoilless Rifle with the Bastion's shell | - | 3 shells, half again the reload time |
 | [Handheld gatling autocannon](pictures/gear/gatling_ac.jpg) | Support weapon | Heavy Machine Gun with autocannon rounds and a spin-up | - | You stand still while it fires, 90 rounds |
 | [Heavy laser](pictures/gear/heavy_laser.jpg) | Support weapon | Laser Cannon with a beam of our own | Copies the beam's looks once the game has loaded them | Overheats twice as fast, 2 heat sinks |
@@ -111,7 +111,7 @@ The numbers are first proposals, compared with the gear each is based on, and ch
 | [Cluster grenade](pictures/gear/cluster_grenade.jpg) | Grenade | G-6 Frag | Scatters 12 bomblets | Carry 3, hits friends too |
 | [Selectable ammo](pictures/gear/ammo_trio.jpg) | On the guns | Rounds of the battle rifle and the howitzer | The picker, with a small panel | Special rounds cost three |
 | [Ammo-hauler backpack](pictures/gear/ammo_pack.jpg) | Backpack | Supply Pack with 9 boxes | Slows your sprint | Slower, 8-minute cooldown |
-| [Heavy armor](pictures/gear/armor_set.jpg) | Backpack | Supply Pack that holds one box | Takes away damage and sprint while worn | No armor set: it takes your backpack's place |
+| [Heavy armor](pictures/gear/armor_set.jpg) | Stratagem, worn on the back | Supply Pack that holds one box | Takes away damage and sprint while worn | It takes your backpack's place |
 | [Heavy crew booster](pictures/gear/booster.jpg) | Booster | Vitality Enhancement | Less blast damage and recoil | Takes a booster slot |
 | [Deployable siege gun](pictures/gear/siege_gun.jpg) | Emplacement | HMG Emplacement with 120mm shells | - | 15 shells, very slow to turn |
 | [Autocannon nest](pictures/gear/ac_nest.jpg) | Emplacement | HMG Emplacement with autocannon rounds and thick armor | - | Slow to turn, no cover from behind |
@@ -134,11 +134,11 @@ More that could follow: a slow siege frame for mechs, reactor heat for energy we
 | No sticky or delayed grenades | The grenade makes a tiny blast. Siegeworks sees it, finds the enemy next to it and sets the real one off later | Good |
 | No strikes with a shape or a clock | Siegeworks places each blast itself, on the host | Good: the parts are HellForge's own |
 | No solid models | A hidden box from the Developer Section, stretched to size | Fair: it holds players. Whether it stops enemies and bullets is unknown |
-| No armor | Plates worn as a backpack, which lower the damage before it lands | Good |
-| No new seats | The fortress uses the four mounts and the crew the Maelstrom has | Good, but it is less than the idea |
+| No new armor sets | A stratagem brings plates to strap on, which lower the damage before it lands | Good |
+| No new seats | A manned gun has a seat of its own, so Siegeworks puts one on each empty mount of the vehicle | Fair: the game mounts a sentry on the Supply FRV the same way, but not yet a gun with a seat |
 | A tank's look can't be swapped by HellForge | Siegeworks can hang our models on a vehicle and hide its own | Fair: no gear uses it until the models are light enough |
 | Some guns take their magazine from a part the player picks | Siegeworks takes out what is too much | Good |
-| Room for six more kinds of mech in all mods | We use four. EXOLab uses all six, so it is one or the other | Certain |
+| Room for six more kinds of mech in all mods | We use four, so two are left | Certain |
 
 ## The flagship
 
@@ -172,7 +172,9 @@ HellForge lets only owners of a premium item use what is built on it, and that l
 
 ## Known limits and risks
 
-- **Mechs:** the game has room for 6 more mech types across all installed mods. EXOLab uses all 6, so our four mechs and EXOLab won't work side by side.
+- **Looks:** the gear wears the look of what it is made from until lighter versions of our models are in.
+- **Extra seats:** manned guns on a moving tank are something the game never does itself. The first test shows whether the gunner rides along.
+- **Mechs:** the game has room for 6 more mech types, and we use 4.
 - **Launch and return scenes** are made for the normal ship and may look wrong from the flagship.
 - **The ship from outside** may turn out not to be swappable.
 - **Size:** how much the rooms cost in loading time and frame rate is unknown.
