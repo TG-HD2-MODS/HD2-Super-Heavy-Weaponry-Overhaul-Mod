@@ -1,0 +1,22 @@
+# The Siege Burner, a mod of its own for Siegeworks. Its blast copies the free NUX-223 Hellbomb's, its fires the napalm barrage's.
+heading "SUPER HEAVY" 40
+holds 0x681275AF9E93CB2C 0x96CEDF4706334C5F
+
+blast burner_blast 242
+  radius 35 60 80
+blast burner_fire 63
+  radius 6 9 9
+strike burner_run
+  warn 12 "SIEGE BURNER"
+  stage 12 point 0 0 1 0 blast @burner_blast
+  stage 12.5 ring 15 2 6 0.06 blast @burner_fire
+  stage 13 ring 32 3 12 0.06 blast @burner_fire
+  stage 13.8 ring 50 4 18 0.06 blast @burner_fire
+  stage 13 point 60 150 20 1 burn STATUS_FIRE
+call siege_burner_call ORBITAL_380MM_BARRAGE
+  title "Siege Burner"
+  about "Nothing within 60 m lives, and what is left burns for 20 seconds, friends too. Twelve seconds to run. Two for each mission."
+  code LRRLDDU
+  cooldown 600
+  uses 2
+  runs @burner_run

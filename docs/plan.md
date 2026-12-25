@@ -7,7 +7,7 @@ Updated 2026-12-25. ✓ done, ▶ under way, ○ to do.
 One overhaul with a wide variety of heavy gear, and a flagship that is to a Super Destroyer what the Executor is to an Imperial Star Destroyer.
 
 - **Strong with drawbacks.** Everything hits harder than normal gear, and is slow, heavy or short on ammo. The normal gear is untouched.
-- **All 33 pieces of gear stay in.** The ones HellForge can't do yet wait at the end. No new enemies.
+- **All 33 pieces of gear stay in.** What HellForge can't do, our own framework does or works around. No new enemies.
 - **It looks like Super Earth made it.** See [the look](style.md).
 - **More ships later.** The ship menu takes new ships as add-ons, without new code.
 
@@ -19,7 +19,8 @@ One overhaul with a wide variety of heavy gear, and a flagship that is to a Supe
 | Flagship inside | 16 rooms, 8 hellpod places, 4 working stations, hangar | Any run in the game; Eagle One; a use for the newer rooms |
 | Flagship outside | Finished hull model | Showing it in orbit |
 | Flagship strikes | Broadside, Siege Shell and Fire Curtain are written | Any run in the game; two more strikes |
-| Heavy gear | 33 models in the game's style | Versions light enough for the game; all stats and code |
+| Gear framework (Siegeworks) | Written, with checks outside the game | Any run in the game |
+| Heavy gear | 33 models in the game's style; all of it is written as gear | Any run in the game; the models in the game |
 
 ## The steps
 
@@ -45,13 +46,15 @@ The order is a proposal. Steps 1 and 2 don't depend on each other and run side b
 
 **Done when** the first three are approved. The rest follow in the order of steps 3 to 5.
 
-### 3. First gear build ○
+### 3. First gear build ▶
 
-The gear that only needs new stats and blasts. It can be tested with the look of the weapon it is based on, so it doesn't wait for step 2.
+All of the gear, with the look of what it is based on, so it doesn't wait for step 2.
 
-- ○ Three to start: shoulder-fired tank cannon, hand cannon, bunker-buster charge
-- ○ The rest of [Easy](#easy), a few at a time
-- ○ A "Super Heavy" heading on the stratagem screen
+- ✓ [Siegeworks](../siegeworks/README.md), our framework for what HellForge has no call for
+- ✓ [Super Heavy Gear](../gear/super-heavy/README.md): 22 stratagems, eight guns and grenades and a booster, under a "Super Heavy" heading
+- ✓ [Siege Burner](../gear/siege-burner/README.md), as a separate add-on
+- ○ See that all of it is added and nothing is refused ([the test](in-game-tests.md#the-gear-first-test))
+- ○ Try it piece by piece and fix the numbers
 - ○ New models put in as they are finished
 
 **Done when** each one is fun, strong and clearly pays for its strength.
@@ -60,17 +63,18 @@ The gear that only needs new stats and blasts. It can be tested with the look of
 
 - ○ Find the ship seen in orbit and swap in the flagship's hull
 - ○ Eagle One in the hangar
-- ○ The Spinal Lance and Final Protocol strikes
+- ✓ The Spinal Lance and Final Protocol strikes (in Super Heavy Gear, so any ship can call them)
 - ○ Set the price and the name
 - ○ Give the newer rooms something to do
 - ○ Two-player test: the host's ship, moved stations, late joiners
 
-### 5. The hard gear ○
+### 5. The hard gear, after the first test ○
 
-- ○ Mechs: double minigun, howitzer, flame and thermite
-- ○ Tanks: twin-cannon siege tank, rocket artillery tank
-- ○ Heavy dropship, solid shield wall, heavy crew booster
-- ○ Siege Burner, as a separate add-on
+Written already, but the most likely to need another try:
+
+- ○ Mechs: do the arms swap, does the jump mech leave the ground and land, does the howitzer brace
+- ○ Tanks: do two shells side by side look like two cannons
+- ○ Heavy dropship, shield wall, sticking bombs
 - ○ A "Super Heavy Ordnance" warbond page once there is enough to fill it
 
 ### 6. Release ○
@@ -81,62 +85,60 @@ The gear that only needs new stats and blasts. It can be tested with the look of
 
 ## Every idea
 
-The numbers are first proposals, compared with the weapon each is based on, and change after testing. ★ marks the ideas that came after the first round. Each picture is a concept model.
+The numbers are first proposals, compared with the gear each is based on, and change after testing. Everything copies free gear, so nobody needs a warbond. The names link to pictures of the concept models.
 
-### Easy
+| Idea | How you get it | Made from | What Siegeworks adds | Drawback |
+|---|---|---|---|---|
+| [Howitzer mech](pictures/gear/mech_howitzer.jpg) | Mech, called down | Patriot with the Bastion's cannon for an arm and a heavy rotary | Three shells on key 1; its legs hold still for each shot | Can't walk while it fires |
+| Jump mech | Mech, called down | Emancipator with six weapons on two arms | Weapon swapping on 1 and 2, jets on Space | One load of ammo for three guns, a wait at each swap, thinner armor |
+| [Double-minigun mech](pictures/gear/mech_minigun.jpg) | Mech, called down | Patriot with two heavy miniguns | It stands still while they fire | Turns slowly, nothing against heavy armor |
+| [Flame and thermite mech](pictures/gear/mech_flame.jpg) | Mech, called down | Patriot with arms that throw burning lumps and thermite bolts | - | Reaches 35 m |
+| [Heavy dropship](pictures/gear/dropship.jpg) | Two stratagems | The Pelican transport with the gunship's look and a stronger chin gun. One brings a Bastion, one comes alone | - | Long cooldown, can be shot down |
+| [Twin-cannon siege tank](pictures/gear/siege_tank.jpg) | Tank, called down | Bastion whose cannon fires two shells side by side | Hands out ammo at its back | Steers slowly, 1 use |
+| [Rocket artillery tank](pictures/gear/rocket_tank.jpg) | Tank, called down | Bastion whose cannon fires rockets in an arc, and aims higher | - | Thin armor, no arming within 15 m |
+| [Heavy Bastion](pictures/gear/heavy_bastion.jpg) | Tank, called down | Bastion with a 203mm blast, more health and armor | - | Half the speed in loading and steering, 1 use |
+| [Land fortress](pictures/gear/fortress.jpg) | Tank, called down | Maelstrom with new guns on all four mounts | Hands out ammo | The crew it has, no new seats. Barely turns, 1 use |
+| [Shoulder-fired tank cannon](pictures/gear/tank_cannon.jpg) | Support weapon | Recoilless Rifle with the Bastion's shell | - | 3 shells, half again the reload time |
+| [Handheld gatling autocannon](pictures/gear/gatling_ac.jpg) | Support weapon | Heavy Machine Gun with autocannon rounds and a spin-up | - | You stand still while it fires, 90 rounds |
+| [Heavy laser](pictures/gear/heavy_laser.jpg) | Support weapon | Laser Cannon with a beam of our own | Copies the beam's looks once the game has loaded them | Overheats twice as fast, 2 heat sinks |
+| [Belt-fed battle rifle](pictures/gear/belt_rifle.jpg) | Primary | Diligence Counter Sniper with 150 rounds and full auto | Four kinds of ammo on V | Slow to aim, 6-second reload |
+| [Heavy slug cannon](pictures/gear/slug_cannon.jpg) | Primary | Slugger at 2.5 times the damage | - | 4 shots, slow round, heavy recoil |
+| [Drum-fed explosive shotgun](pictures/gear/drum_shotgun.jpg) | Primary | Breaker with three small blasts a shot | Holds it to three spare drums | Hurts you up close |
+| [Hand cannon](pictures/gear/hand_cannon.jpg) | Secondary | Peacemaker with one huge round | Holds it to 4 rounds | 4 shots, heavy recoil |
+| [Sawn-off grenade launcher](pictures/gear/sawnoff_gl.jpg) | Secondary | Peacemaker with grenades | One or both barrels on V | 6 more grenades, short range |
+| [Bunker-buster charge](pictures/gear/bunker_buster.jpg) | Grenade | G-16 Impact | Sticks, waits 2.5 seconds, then goes off | Carry 2 |
+| [Big sticky bomb](pictures/gear/sticky_bomb.jpg) | Grenade | G-16 Impact | Sticks to an enemy and rides along for 6 seconds | Carry 2, short throw |
+| [Cluster grenade](pictures/gear/cluster_grenade.jpg) | Grenade | G-6 Frag | Scatters 12 bomblets | Carry 3, hits friends too |
+| [Selectable ammo](pictures/gear/ammo_trio.jpg) | On the guns | Rounds of the battle rifle and the howitzer | The picker, with a small panel | Special rounds cost three |
+| [Ammo-hauler backpack](pictures/gear/ammo_pack.jpg) | Backpack | Supply Pack with 9 boxes | Slows your sprint | Slower, 8-minute cooldown |
+| [Heavy armor](pictures/gear/armor_set.jpg) | Backpack | Supply Pack that holds one box | Takes away damage and sprint while worn | No armor set: it takes your backpack's place |
+| [Heavy crew booster](pictures/gear/booster.jpg) | Booster | Vitality Enhancement | Less blast damage and recoil | Takes a booster slot |
+| [Deployable siege gun](pictures/gear/siege_gun.jpg) | Emplacement | HMG Emplacement with 120mm shells | - | 15 shells, very slow to turn |
+| [Autocannon nest](pictures/gear/ac_nest.jpg) | Emplacement | HMG Emplacement with autocannon rounds and thick armor | - | Slow to turn, no cover from behind |
+| [380mm mortar sentry](pictures/gear/mortar.jpg) | Sentry | Mortar Sentry with 380mm blasts | - | One shell every 8 seconds, 12 shells |
+| [Bigger shield](pictures/gear/shield_relay.jpg) | Stratagem | Shield Generator Relay | - | Half the lifetime |
+| [Solid shield wall](pictures/gear/shield_wall.jpg) | Stratagem | Shield Generator Relay, small dome | Three solid boxes, ammo behind them | Blocks your way too |
+| [Siege Burner](pictures/gear/siege_burner.jpg) | Stratagem, own add-on | The Hellbomb's blast and the napalm barrage's fires | The timer, the rings of fire, the burning field | 2 uses, 12 seconds to run |
+| [Full broadside](pictures/gear/broadside.jpg) | Flagship strike | Heavy shells raking a line | Part of the Flagship | Wide spread |
+| [Spinal cannon](pictures/gear/spinal.jpg) | Stratagem | A run of blasts and fires, 150 m long | The timer and the line. The beam itself isn't drawn yet | 2 uses |
+| [Final Protocol](pictures/gear/final_protocol.jpg) | Stratagem | A drilling missile's blast and two rings of shells | The timer, and a countdown for everyone | 1 use, 20 seconds of warning |
 
-Made from parts the game already has, with new stats, rounds and blasts.
+More that could follow: a slow siege frame for mechs, reactor heat for energy weapons, weak-spot rounds, crates that repair and refill vehicles, and the flagship over the battlefield.
 
-| Idea | Kind | How it works | Drawback |
-|---|---|---|---|
-| [Shoulder-fired tank cannon](pictures/gear/tank_cannon.jpg) | Support weapon | Recoilless Rifle with the Bastion tank's blast | 3 shells instead of 6, half again the reload time |
-| [Handheld gatling autocannon](pictures/gear/gatling_ac.jpg) | Support weapon | Maxigun firing autocannon rounds | Slow spin-up, slow walk while firing, a third of the rounds |
-| [Heavy laser](pictures/gear/heavy_laser.jpg) ★ | Support weapon | Laser Cannon with a longer, wider beam at double damage | Overheats twice as fast, 2 heat sinks |
-| [Belt-fed battle rifle](pictures/gear/belt_rifle.jpg) | Primary | A battle rifle with a 150-round magazine | Two-handed, slow to aim, 6-second reload |
-| [Heavy slug cannon](pictures/gear/slug_cannon.jpg) | Primary | Slugger with a round at 2.5 times the damage | 4 shots, slow round, heavy recoil |
-| [Drum-fed explosive shotgun](pictures/gear/drum_shotgun.jpg) | Primary | Breaker firing small explosive rounds | Hurts you up close, 3 spare drums |
-| [Hand cannon](pictures/gear/hand_cannon.jpg) | Secondary | Senator at double damage | 4 shots, heavy recoil |
-| [Sawn-off grenade launcher](pictures/gear/sawnoff_gl.jpg) | Secondary | Grenade Pistol with blasts half again as wide | 5 spare rounds, short range |
-| [Bunker-buster charge](pictures/gear/bunker_buster.jpg) | Grenade | Thermite copy with a large armor-piercing blast | Carry 2 |
-| [Cluster grenade](pictures/gear/cluster_grenade.jpg) | Grenade | Pineapple copy with stronger fragments | Carry 3, fragments hit friends too |
-| [Big sticky bomb](pictures/gear/sticky_bomb.jpg) | Grenade | Thermite copy with a huge blast | Carry 2, 6-second fuse, short throw |
-| [Ammo-hauler backpack](pictures/gear/ammo_pack.jpg) | Backpack | Supply Pack with twice the boxes | Slower sprint, 8-minute cooldown |
-| [Deployable siege gun](pictures/gear/siege_gun.jpg) | Emplacement | Anti-Tank Emplacement firing 120mm blasts | Half the shells, very slow to turn |
-| [Autocannon nest](pictures/gear/ac_nest.jpg) ★ | Emplacement | HMG Emplacement firing autocannon rounds | Slow to turn, no cover from behind |
-| [380mm mortar sentry](pictures/gear/mortar.jpg) ★ | Sentry | Mortar Sentry lobbing 380mm blasts | One shell every 8 seconds, long minimum range, 12 shells |
-| [Bigger shield](pictures/gear/shield_relay.jpg) | Stratagem | Shield Relay with a larger, tougher dome | Half the lifetime |
-| [Heavy Bastion](pictures/gear/heavy_bastion.jpg) ★ | Tank | Bastion with more health and a larger shell blast | A third slower, 1 use |
-| [Selectable ammo](pictures/gear/ammo_trio.jpg) ★ | Our own guns | High-explosive, armor-piercing or fire rounds, with a picker screen of our own | Special rounds cost a third of the ammo |
+### Where HellForge stops, and what we do instead
 
-### Hard
-
-Needs a new model in the game, a lot of our own code, or research that may fail.
-
-| Idea | Kind | What it needs |
+| Roadblock | Way around it | How sure |
 |---|---|---|
-| [Siege Burner](pictures/gear/siege_burner.jpg) | Stratagem | A heavier Stone Burner, see below |
-| [Full broadside](pictures/gear/broadside.jpg) | Flagship strike | Written, not run in game |
-| [Spinal cannon](pictures/gear/spinal.jpg) that carves a line | Flagship strike | The blasts are simple; a visible giant beam needs a new effect |
-| [Final Protocol](pictures/gear/final_protocol.jpg) | Flagship strike | Every gun aboard on one target, once a mission; needs a big show of effects |
-| Flagship over the battlefield | Ship | Our own flight code; the largest ship the game will draw is unknown |
-| [Twin-cannon siege tank](pictures/gear/siege_tank.jpg) | Tank | A second barrel is a new vehicle model, which HellForge only partly supports |
-| [Rocket artillery tank](pictures/gear/rocket_tank.jpg) | Tank | Testing whether a tank's gun can fire rockets in an arc |
-| [Double-minigun mech](pictures/gear/mech_minigun.jpg) | Mech | New weapon arms. Drawback: slow walk, no close defense |
-| [Howitzer mech](pictures/gear/mech_howitzer.jpg) that plants its feet | Mech | A howitzer arm, and code for the planting. Drawback: can't move while firing |
-| Jump mech | Mech | Code for the jump pack, and arms that swap between three weapons each. Drawback: jumping burns fuel, swapping takes a moment |
-| [Flame and thermite mech](pictures/gear/mech_flame.jpg) | Mech | Flame arms. Drawback: short range, fuel runs dry |
-| [Heavy dropship](pictures/gear/dropship.jpg) ★ | Transport | The flagship's own armed dropship for mechs and tanks. Drawback: slow to arrive, can be shot down |
-| [Solid shield wall](pictures/gear/shield_wall.jpg) | Stratagem | A new model with collision |
-| [Heavy crew booster](pictures/gear/booster.jpg) ★ | Booster | Squad-wide help against recoil and knockdown |
-
-More that could follow: a slow siege frame for mechs, reactor heat for energy weapons, weak-spot rounds, and crates that repair and refill vehicles.
-
-### Waiting for HellForge
-
-| Idea | Why it waits | Until then |
-|---|---|---|
-| [Heavy armor sets](pictures/gear/armor_set.jpg) and perks | HellForge can't add armor | The heavy crew booster |
-| [Land fortress](pictures/gear/fortress.jpg) with a turret for each squadmate | No way found to add seats to a vehicle | The Heavy Bastion |
+| A mech arm is one gun | The game asks which round an arm fires. Siegeworks answers with the picked one, holds back shots that come too soon and charges each round's price | Good: HellForge names both places in the game |
+| No call for jumping | Siegeworks writes the mech's speed and marks it as off the ground, as EXOLab does | Fair: EXOLab does it in game, ours hasn't run |
+| No sticky or delayed grenades | The grenade makes a tiny blast. Siegeworks sees it, finds the enemy next to it and sets the real one off later | Good |
+| No strikes with a shape or a clock | Siegeworks places each blast itself, on the host | Good: the parts are HellForge's own |
+| No solid models | A hidden box from the Developer Section, stretched to size | Fair: it holds players. Whether it stops enemies and bullets is unknown |
+| No armor | Plates worn as a backpack, which lower the damage before it lands | Good |
+| No new seats | The fortress uses the four mounts and the crew the Maelstrom has | Good, but it is less than the idea |
+| A tank's look can't be swapped by HellForge | Siegeworks can hang our models on a vehicle and hide its own | Fair: no gear uses it until the models are light enough |
+| Some guns take their magazine from a part the player picks | Siegeworks takes out what is too much | Good |
+| Room for six more kinds of mech in all mods | We use four. EXOLab uses all six, so it is one or the other | Certain |
 
 ## The flagship
 
@@ -151,12 +153,12 @@ More that could follow: a slow siege frame for mechs, reactor heat for energy we
 | Flagship Broadside | 3 salvos of 10 heavy shells raking a line | 4-minute cooldown, wide spread | Written |
 | Siege Shell | One huge shell | 3-minute cooldown, 40 m shockwave | Written |
 | Fire Curtain | A wall of napalm across your throw | Blocks your own path too | Written |
-| Spinal Lance | The bow cannon carves a line of blasts | 2 uses, long warm-up | Idea |
-| Final Protocol | Every gun aboard on one target | 1 use, 20-second warning | Idea |
+| Spinal Lance | The bow cannon carves a line of blasts | 2 uses, 3-second warm-up | Written, in Super Heavy Gear |
+| Final Protocol | A drilling missile and every gun aboard on one target | 1 use, 20-second warning | Written, in Super Heavy Gear |
 
 ## The Siege Burner
 
-A bigger take on the Stone Burner: 60 m deadly radius instead of 40, 20 seconds of burning ground instead of 11.5, and 2 uses a mission. HellForge's game version doesn't have the Stone Burner, so the blast starts from the Hellbomb, and the burning field and the remote are our own code. Its look and sound should be read from each player's own Steam copy; those files still have to be found.
+A bigger take on the Stone Burner: 60 m deadly radius instead of 40, 20 seconds of burning ground instead of 11.5, and 2 uses a mission. HellForge's game version doesn't have the Stone Burner, so the blast starts from the Hellbomb and the burning field is our own code. For now it is called like an orbital; the remote comes later. Its look and sound should be read from each player's own Steam copy; those files still have to be found.
 
 HellForge lets only owners of a premium item use what is built on it, and that lock covers a whole mod. So the Siege Burner is a separate add-on, and the rest stays open to everyone.
 
@@ -170,11 +172,11 @@ HellForge lets only owners of a premium item use what is built on it, and that l
 
 ## Known limits and risks
 
-- **Mechs:** the game has room for 6 more mech types across all installed mods. EXOLab uses all 6, so our mechs and EXOLab won't work side by side for now.
+- **Mechs:** the game has room for 6 more mech types across all installed mods. EXOLab uses all 6, so our four mechs and EXOLab won't work side by side.
 - **Launch and return scenes** are made for the normal ship and may look wrong from the flagship.
 - **The ship from outside** may turn out not to be swappable.
 - **Size:** how much the rooms cost in loading time and frame rate is unknown.
-- **Weapons based on premium warbond items** only show up for their owners, so free weapons make better bases.
+- **Premium warbond items** are never a base, because HellForge shows what is built on them only to their owners. `tools/gear.py` refuses them.
 
 ## How the work is kept
 

@@ -1,0 +1,831 @@
+# Super Heavy Gear for Siegeworks. MAKING-GEAR.md in the siegeworks folder explains the words.
+# Everything copies free gear of the game; tools/gear.py refuses a base that is sold in a warbond.
+heading "SUPER HEAVY" 40
+
+# What the arms, rounds and blasts below bring along: the Bastion's cannon and machine gun, the Patriot, the Emancipator, the
+# Autocannon, the Heavy Machine Gun, the Quasar, the rocket sentry, the 120mm, 380mm, napalm and precision strikes, the Recoilless
+# Rifle, the Grenade Launcher, the manned machine gun, the Anti-Materiel Rifle, the mortar sentry, the 500kg bomb and the extraction
+# Pelican with its chin gun.
+holds 0x4B0DBC466E9DBCA1 0xA13286AE8FF3B593 0x22749A294788AF66 0xE72D3E9B05C3DB0B 0x54DC633A67BAA93D
+holds 0x6AD7CC21015A5F85 0x902C54AFB4ED396F 0xCF1ACDE501CCFA1B 0x11BBDF8CE39E5FC5
+holds 0x25B8CFF26C7C0112 0xFE3EF44300E4A1E2 0x96CEDF4706334C5F 0xDBAE525060F06D70 0x6CA87637EAEB5923 0x0089BBE3E284FCAA
+holds 0x68E80476C1C602F5 0xEA6967F8565A2D76 0x8C5A99A9A40D5B8D 0x9BC33B7058A2BD5A
+holds PACKAGE_PELICAN_GUNSHIP
+
+# ---------------------------------------------------------------- shells and rounds more than one thing fires
+
+# 155mm: high explosive, armor piercing, incendiary.
+hurt he155_hurt 445 1.3
+blast he155_blast 176
+  damage @he155_hurt
+  radius 5 11 16
+round he155 13
+  hits @he155_blast
+  title "155mm high explosive"
+hurt ap155_hurt 235 2.2
+  set DamageInfo.armor_penetration.0 9
+  set DamageInfo.armor_penetration.1 9
+  set DamageInfo.armor_penetration.2 8
+  set DamageInfo.demolition 60
+round ap155 13
+  damage @ap155_hurt
+  scale ProjectileSettings.velocity 1.3
+  title "155mm armor piercing"
+blast fire155_blast 63
+  damage 266
+  radius 5 9 10
+round fire155 13
+  hits @fire155_blast
+  title "155mm incendiary"
+
+# The heavy machine cannon's slug: slower to fire than the Patriot's gun, and it goes through more.
+hurt slug_hurt 205 1.7
+  set DamageInfo.armor_penetration.0 5
+  set DamageInfo.armor_penetration.1 5
+  set DamageInfo.armor_penetration.2 5
+round slug 83
+  damage @slug_hurt
+
+# 30mm autocannon.
+hurt ac30_hurt 202 1.1
+round ac30 115
+  damage @ac30_hurt
+
+# Burning fuel in lumps, out to about 35 metres.
+hurt fuel_hurt 266 0.6
+blast fuel_blast 63
+  damage @fuel_hurt
+  radius 2.5 4 4
+round fuel 280
+  hits @fuel_blast
+  ends @fuel_blast
+  set ProjectileSettings.velocity 42
+  set ProjectileSettings.gravity 1
+  set ProjectileSettings.lifetime 1.1
+  set ProjectileSettings.arming_distance 0
+
+# A thermite lance: a bolt that is gone after 25 metres, melts armor and sets fire.
+hurt lance_hurt 227 0.12
+  set DamageInfo.armor_penetration.0 8
+  set DamageInfo.armor_penetration.1 8
+  set DamageInfo.armor_penetration.2 7
+  set DamageInfo.status_1_type STATUS_FIRE
+  set DamageInfo.status_1_strength 2
+round lance 133
+  damage @lance_hurt
+  set ProjectileSettings.impact_explosion 0
+  set ProjectileSettings.velocity 250
+  set ProjectileSettings.lifetime 0.1
+  set ProjectileSettings.gravity 0
+
+# ---------------------------------------------------------------- mechs
+
+part howitzer_gun 0x1FA1F596769225C2
+  named "M155"
+  title "Siege Howitzer"
+  set ProjectileWeapon.projectile @he155
+  set ProjectileWeapon.fire_rate.1 20
+  set WeaponMagazine.capacity 18
+  set WeaponMagazine.starting_magazines 0
+  swap "155MM HE" @he155 3 1
+  swap "155MM AP" @ap155 3 1
+  swap "155MM FIRE" @fire155 3 1
+  swap_key 1 1.5
+  brace 1.6
+part heavy_rotary 0x08F6089289C83D22
+  named "M30"
+  title "Heavy Rotary Cannon"
+  set ProjectileWeapon.projectile @slug
+  set ProjectileWeapon.fire_rate.1 420
+  set WeaponMagazine.capacity 700
+part howitzer_mech EXO45_PATRIOT_EXOSUIT
+  named "EXO-155"
+  title "Bulwark Exosuit"
+  about "A walker built around a 155mm howitzer. It plants its feet for every shell."
+  mount 0 @howitzer_gun
+  mount 1 @heavy_rotary
+  scale Health.health 1.35
+  scale Rotation.rotation_turn_speed 0.6
+call howitzer_mech_call EXO45_PATRIOT
+  title "Bulwark Exosuit"
+  about "A mech with a 155mm howitzer: high explosive, armor piercing or fire, picked with 1. It cannot walk while the howitzer fires."
+  code LURDDR
+  cooldown 600
+  uses 2
+  drops @howitzer_mech PELICAN_TRANSPORT
+
+hurt jump_cannon_hurt 643 0.8
+blast jump_cannon_blast 267
+  damage @jump_cannon_hurt
+round jump_cannon 13
+  hits @jump_cannon_blast
+round jump_rocket 320
+round jump_bolt 133
+part jump_right 0x08F6089289C83D22
+  title "Right arm"
+  set ProjectileWeapon.projectile @slug
+  set ProjectileWeapon.fire_rate.1 600
+  set WeaponMagazine.capacity 900
+  set WeaponWindUp.wind_up_seconds 0.1
+  swap "ROTARY CANNON" @slug 0.11 1
+  swap "TANK CANNON" @jump_cannon 2.6 60
+  swap "ROCKETS" @jump_rocket 0.7 25
+  swap_key 2 1.2
+part jump_left 0x08F6089289C83D22
+  title "Left arm"
+  set ProjectileWeapon.projectile @ac30
+  set ProjectileWeapon.fire_rate.1 600
+  set WeaponMagazine.capacity 900
+  set WeaponWindUp.wind_up_seconds 0.1
+  swap "AUTOCANNON" @ac30 0.4 10
+  swap "FLAMETHROWER" @fuel 0.35 8
+  swap "LASER BOLT" @jump_bolt 2.2 60
+  swap_key 1 1.2
+part jump_mech EXO49_EMANCIPATOR_EXOSUIT
+  named "EXO-90"
+  title "Grasshopper Exosuit"
+  about "Three weapons on each arm and two thrusters on its back."
+  mount 0 @jump_left
+  mount 1 @jump_right
+  jump 9 9 3 14
+  scale Health.health 0.9
+call jump_mech_call EXO45_PATRIOT
+  title "Grasshopper Exosuit"
+  about "A mech that jumps. 1 and 2 turn the drum on the left and the right arm, Space fires the jets, and one load of ammo feeds all three guns of an arm."
+  code LUUDRU
+  cooldown 600
+  uses 2
+  drops @jump_mech PELICAN_TRANSPORT
+
+part minigun_arm 0x08F6089289C83D22
+  named "M12"
+  title "Eight-Barrel Minigun"
+  set ProjectileWeapon.projectile @slug
+  set ProjectileWeapon.fire_rate.1 900
+  set WeaponMagazine.capacity 2000
+  scale WeaponWindUp.wind_up_seconds 1.6
+  scale WeaponData.horizontal_spread 1.4
+  scale WeaponData.vertical_spread 1.4
+  brace 0.25
+part minigun_mech EXO45_PATRIOT_EXOSUIT
+  named "EXO-12"
+  title "Thresher Exosuit"
+  about "An eight-barrel minigun on each arm."
+  mount 0 @minigun_arm
+  mount 1 @minigun_arm
+  scale Health.health 1.25
+  scale Rotation.rotation_turn_speed 0.55
+call minigun_mech_call EXO45_PATRIOT
+  title "Thresher Exosuit"
+  about "Two eight-barrel miniguns and 4,000 rounds. It stands still while they fire, turns slowly, and has nothing against heavy armor."
+  code LURRLL
+  cooldown 600
+  uses 2
+  drops @minigun_mech PELICAN_TRANSPORT
+
+part flame_arm 0x08F6089289C83D22
+  named "F-155"
+  title "Fuel Thrower"
+  set ProjectileWeapon.projectile @fuel
+  set ProjectileWeapon.fire_rate.1 180
+  set WeaponMagazine.capacity 240
+part lance_arm 0x08F6089289C83D22
+  named "TL-2"
+  title "Twin Thermite Lances"
+  set ProjectileWeapon.projectile @lance
+  set ProjectileWeapon.fire_rate.1 420
+  set WeaponMagazine.capacity 700
+part flame_mech EXO45_PATRIOT_EXOSUIT
+  named "EXO-66"
+  title "Furnace Exosuit"
+  about "One arm throws burning fuel, the other melts armor."
+  mount 0 @flame_arm
+  mount 1 @lance_arm
+  scale Health.health 1.2
+call flame_mech_call EXO45_PATRIOT
+  title "Furnace Exosuit"
+  about "A walking furnace. The left arm throws burning fuel, the right one melts armor with thermite lances. Neither reaches past 35 m."
+  code LUDDRR
+  cooldown 540
+  uses 2
+  drops @flame_mech PELICAN_TRANSPORT
+
+# ---------------------------------------------------------------- dropship
+
+flight_plan dropship_guns PELICAN_TURRET
+  flight 0 0 0 0 0 0.15 2000
+part dropship_turret PELICAN_TURRET
+  named "M30"
+  title "Twin Chin Guns"
+  flies @dropship_guns
+  set ProjectileWeapon.projectile @ac30
+  set ProjectileWeapon.fire_rate.1 260
+  set WeaponMagazine.capacity 2000
+flight_plan dropship_flight PELICAN_TRANSPORT
+  flight 45 25 35 1 0 0 0
+part dropship PELICAN_TRANSPORT
+  title "Heavy Dropship"
+  model PELICAN_GUNSHIP
+  flies @dropship_flight
+  mount 0 @dropship_turret
+call dropship_tank_call TD220_BASTION_MK_XVI
+  title "Heavy Dropship: Bastion"
+  about "A Bastion under the belly of an armed dropship, which stays for 45 seconds and covers the landing."
+  code LLUUDR
+  cooldown 720
+  uses 1
+  drops TD220_BASTION_MK_XVI @dropship
+call dropship_cover_call EXO45_PATRIOT
+  title "Heavy Dropship: Cover"
+  about "An armed dropship without cargo. It circles the beacon for 45 seconds and fires its 30mm guns at what it sees."
+  code LLURUD
+  cooldown 360
+  uses 3
+  category OFFENSIVE
+  beacon RED
+  traits EXPLOSIVE ARMOR_PIERCING
+  drops - @dropship
+
+# ---------------------------------------------------------------- tanks
+
+hurt twin_hurt 643 0.75
+blast twin_blast 267
+  damage @twin_hurt
+round twin_shell 13
+  hits @twin_blast
+  set ProjectileSettings.pellet_count 2
+part twin_cannon 0x1FA1F596769225C2
+  named "M90-2"
+  title "Twin 90mm Cannons"
+  set ProjectileWeapon.projectile @twin_shell
+  set WeaponData.horizontal_spread 14
+  set WeaponData.vertical_spread 4
+part siege_tank TD220_BASTION_MK_XVI
+  named "TD-440"
+  title "Phalanx"
+  about "Two cannons behind one shield, and ammo racks at the back."
+  mount 0 @twin_cannon
+  scale Health.health 1.25
+  scale VehicleMotion.steering_response_speed 0.65
+  feeds 7 12 0.5 12
+call siege_tank_call TD220_BASTION_MK_XVI
+  title "Phalanx Siege Tank"
+  about "Both cannons fire at once. The racks at its back hand ammo to anyone standing within 7 m, twelve times. It steers slowly."
+  code LRDDUU
+  cooldown 720
+  uses 1
+  drops @siege_tank PELICAN_TRANSPORT
+
+hurt giant_hurt 444 0.9
+blast giant_blast 94
+  damage @giant_hurt
+  radius 6 13 20
+round giant_shell 13
+  hits @giant_blast
+part giant_gun 0x1FA1F596769225C2
+  named "M203"
+  title "203mm Siege Gun"
+  set ProjectileWeapon.projectile @giant_shell
+  scale ProjectileWeapon.fire_rate.1 0.5
+  scale WeaponReload.duration 1.8
+part heavy_bastion TD220_BASTION_MK_XVI
+  named "TD-660"
+  title "Bastion Magna"
+  about "A Bastion with one giant gun."
+  mount 0 @giant_gun
+  scale Health.health 1.6
+  set Health.armor 5
+  scale VehicleMotion.steering_response_speed 0.5
+call heavy_bastion_call TD220_BASTION_MK_XVI
+  title "Bastion Magna"
+  about "A 203mm gun and thicker armor on a Bastion. It loads and steers at half the speed, and there is one for each mission."
+  code LRDUDL
+  cooldown 900
+  uses 1
+  drops @heavy_bastion PELICAN_TRANSPORT
+
+hurt arc_hurt 445 0.8
+blast arc_blast 176
+  damage @arc_hurt
+  radius 4 9 13
+round arc_rocket 320
+  hits @arc_blast
+  set ProjectileSettings.velocity 75
+  set ProjectileSettings.gravity 1
+  set ProjectileSettings.lifetime 14
+  set ProjectileSettings.arming_distance 15
+part rocket_boxes 0x1FA1F596769225C2
+  named "MR-24"
+  title "Rocket Boxes"
+  set ProjectileWeapon.projectile @arc_rocket
+  set ProjectileWeapon.fire_rate.1 90
+  set WeaponMagazine.capacity 24
+  set WeaponData.horizontal_spread 30
+  set WeaponData.vertical_spread 20
+part rocket_tank TD220_BASTION_MK_XVI
+  named "TD-24"
+  title "Hailstorm"
+  about "Two boxes of rockets that fly in an arc."
+  mount 0 @rocket_boxes
+  scale Health.health 0.7
+  set Turret.pitch_max 45
+call rocket_tank_call TD220_BASTION_MK_XVI
+  title "Hailstorm Rocket Tank"
+  about "Rockets in an arc, 24 to a load, for what stands behind cover. The rockets do not arm within 15 m, and the armor is thin."
+  code LRULUR
+  cooldown 720
+  uses 1
+  drops @rocket_tank PELICAN_TRANSPORT
+
+# The land fortress: seats cannot be added to a vehicle, so the Maelstrom's side mounts carry guns the crew has already.
+part fortress_side 0x8AFF7F0793A5BCED
+  title "Side Battery"
+  set ProjectileWeapon.projectile @ac30
+  set WeaponMagazine.capacity 400
+part fortress_front 0x3A061009AA31E9CB
+  title "Bridge Gun"
+  set ProjectileWeapon.projectile @slug
+  set WeaponMagazine.capacity 1200
+part fortress TD110_MAELSTROM
+  named "TD-1000"
+  title "Land Fortress"
+  about "A turret with two cannons, a bridge gun and a battery on each side."
+  mount 0 @twin_cannon
+  mount 2 @fortress_front
+  mount 3 @fortress_side
+  mount 4 @fortress_side
+  scale Health.health 2.2
+  set Health.armor 5
+  scale VehicleMotion.steering_response_speed 0.35
+  feeds 9 15 0.5 16
+call fortress_call TD110_MAELSTROM
+  title "Land Fortress"
+  about "The heaviest thing on tracks: twin cannons, a bridge gun, a battery on each side and ammo for the squad. It barely turns, and there is one for each mission."
+  code LRDRDR
+  cooldown 1200
+  uses 1
+  drops @fortress PELICAN_TRANSPORT
+
+# ---------------------------------------------------------------- support weapons
+
+hurt shoulder_hurt 643 0.9
+blast shoulder_blast 267
+  damage @shoulder_hurt
+round shoulder_shell 13
+  hits @shoulder_blast
+  scale ProjectileSettings.velocity 0.8
+part tank_cannon GR8_RECOILLESS_RIFLE
+  named "GR-90"
+  title "Shoulder Tank Cannon"
+  about "The Bastion's shell, from the shoulder."
+  set ProjectileWeapon.projectile @shoulder_shell
+  set ProjectileWeapon.weapon_function_projectile_type @shoulder_shell
+  scale WeaponReload.duration 1.5
+  scale WeaponData.recoil_climb_vertical 1.8
+  scale WeaponData.ergonomics 0.6
+part tank_cannon_pack RECOILLESS_RIFLE_BACKPACK
+  title "Tank Shell Rack"
+  set Deposit.capacity 2
+  set Deposit.start_amount 2
+  set Deposit.refill_amount 1
+  set Deposit.assisted_reload_weapon @tank_cannon
+part tank_cannon_rack 0xDDEE9646723E09D3
+  set HellpodRack.slot0_item @tank_cannon
+  set HellpodRack.slot1_item @tank_cannon_pack
+  set HellpodRack.slot2_item @tank_cannon
+  set HellpodRack.slot3_item @tank_cannon_pack
+call tank_cannon_call GR8_RECOILLESS_RIFLE
+  title "Shoulder Tank Cannon"
+  about "A Recoilless Rifle that fires the Bastion's shell. Three shells, and half again the time to load."
+  code LLRUDD
+  cooldown 480
+  needs GR8_RECOILLESS_RIFLE
+  drops @tank_cannon_rack 0x73F8498BFFDCF415
+
+hurt gatling_hurt 202 0.8
+round gatling_round 115
+  damage @gatling_hurt
+part gatling_ac MG206_HEAVY_MACHINE_GUN
+  named "AC-30"
+  title "Gatling Autocannon"
+  about "An autocannon with a motor."
+  set ProjectileWeapon.projectile @gatling_round
+  set ProjectileWeapon.fire_rate.1 380
+  set ProjectileWeapon.spinup_time 0.8
+  set WeaponMagazine.capacity 90
+  set WeaponMagazine.starting_magazines 1
+  set WeaponMagazine.max_magazines 2
+  set WeaponMagazine.magazines_from_supply 1
+  scale WeaponReload.duration 1.4
+  scale WeaponData.ergonomics 0.5
+  scale WeaponData.recoil_climb_vertical 1.7
+  set WeaponData.stationary_while_firing 1
+part gatling_ac_rack 0x0FD8B759412815DD
+  set HellpodRack.slot0_item @gatling_ac
+  set HellpodRack.slot1_item @gatling_ac
+call gatling_ac_call MG206_HEAVY_MACHINE_GUN
+  title "Gatling Autocannon"
+  about "Autocannon rounds at 380 a minute. You stand still while it fires, it holds 90, and you carry two spare belts at most."
+  code LLRDUR
+  cooldown 480
+  needs MG206_HEAVY_MACHINE_GUN
+  drops @gatling_ac_rack 0x73F8498BFFDCF415
+
+hurt heavy_beam_hurt 327 1.9
+  set DamageInfo.armor_penetration.0 5
+  set DamageInfo.armor_penetration.1 5
+  set DamageInfo.armor_penetration.2 5
+beam heavy_beam LAS5_SCYTHE
+  damage @heavy_beam_hurt
+  size 0.12 300
+part heavy_laser LAS98_LASER_CANNON
+  named "LAS-198"
+  title "Heavy Laser"
+  about "A longer, wider and stronger beam."
+  beams @heavy_beam
+  scale WeaponHeat.heat_per_second 2
+  set WeaponHeat.starting 1
+  set WeaponHeat.spare 1
+  set WeaponHeat.from_supply 1
+  scale WeaponData.ergonomics 0.6
+part heavy_laser_rack 0xFDE262593307CA2F
+  set HellpodRack.slot0_item @heavy_laser
+  set HellpodRack.slot1_item @heavy_laser
+call heavy_laser_call LAS98_LASER_CANNON
+  title "Heavy Laser"
+  about "Nearly twice the damage of a Laser Cannon. It overheats twice as fast and has only two heat sinks."
+  code LLRLUD
+  cooldown 480
+  needs LAS98_LASER_CANNON
+  drops @heavy_laser_rack 0x73F8498BFFDCF415
+
+# ---------------------------------------------------------------- primaries and secondaries
+
+hurt belt_ap_hurt 143 1.2
+  set DamageInfo.armor_penetration.0 5
+  set DamageInfo.armor_penetration.1 5
+  set DamageInfo.armor_penetration.2 4
+hurt belt_fire_hurt 143 0.7
+  set DamageInfo.status_1_type STATUS_FIRE
+  set DamageInfo.status_1_strength 2
+hurt belt_he_hurt 375 0.35
+blast belt_he_blast 361
+  damage @belt_he_hurt
+  radius 1 2.5 3
+round belt_ball 241
+round belt_ap 241
+  damage @belt_ap_hurt
+round belt_he 241
+  hits @belt_he_blast
+round belt_fire 241
+  damage @belt_fire_hurt
+gun belt_rifle R63CS_DILIGENCE_COUNTER_SNIPER
+  named "BR-150"
+  title "Belt-Fed Battle Rifle"
+  about "A battle rifle with a 150-round box. V changes the ammo: ball, armor piercing, high explosive or incendiary. A special round takes the place of three."
+  fires @belt_ball
+  take WeaponData.fire_modes.0 AR23_LIBERATOR
+  take WeaponData.fire_modes.1 AR23_LIBERATOR
+  take WeaponData.fire_modes.2 AR23_LIBERATOR
+  set ProjectileWeapon.fire_rate.1 480
+  set WeaponMagazine.capacity 150
+  set WeaponMagazine.starting_magazines 1
+  set WeaponMagazine.max_magazines 2
+  set WeaponMagazine.magazines_from_supply 1
+  set WeaponReload.duration 6
+  scale WeaponData.ergonomics 0.4
+  swap "BALL" @belt_ball 0.12 1
+  swap "ARMOR PIERCING" @belt_ap 0.12 3
+  swap "HIGH EXPLOSIVE" @belt_he 0.2 3
+  swap "INCENDIARY" @belt_fire 0.12 3
+  swap_key V 1.5
+
+hurt big_slug_hurt 176 2.5
+  set DamageInfo.armor_penetration.0 5
+  set DamageInfo.armor_penetration.1 5
+  set DamageInfo.armor_penetration.2 5
+  set DamageInfo.stagger 60
+  set DamageInfo.push_force 60
+round big_slug 226
+  damage @big_slug_hurt
+  scale ProjectileSettings.velocity 0.35
+gun slug_cannon SG8S_SLUGGER
+  named "SG-50"
+  title "Heavy Slug Cannon"
+  about "A Slugger with one huge bore. Four slow slugs and a kick like a hellpod."
+  fires @big_slug
+  set WeaponRounds.feed_capacity_1 4
+  set WeaponRounds.starting_rounds 16
+  set WeaponRounds.spare_rounds 20
+  set WeaponRounds.rounds_from_supply 10
+  scale WeaponData.recoil_climb_vertical 2.2
+  scale WeaponData.ergonomics 0.6
+  set ProjectileWeapon.fire_rate.1 55
+
+hurt pop_hurt 375 0.3
+blast pop_blast 361
+  damage @pop_hurt
+  radius 0.8 2.2 3
+round pop_shell 179
+  hits @pop_blast
+  set ProjectileSettings.pellet_count 3
+gun drum_shotgun SG225_BREAKER
+  named "SG-30"
+  title "Drum-Fed Explosive Shotgun"
+  about "Three small blasts with each shot. They hurt you too when they go off close by, and you carry three spare drums."
+  fires @pop_shell
+  set ProjectileWeapon.fire_rate.1 220
+  scale WeaponData.ergonomics 0.6
+  scale WeaponData.recoil_climb_vertical 1.5
+  spare 3
+
+hurt hand_cannon_hurt 75 4.2
+  set DamageInfo.armor_penetration.0 5
+  set DamageInfo.armor_penetration.1 5
+  set DamageInfo.armor_penetration.2 4
+  set DamageInfo.stagger 30
+round hand_cannon_round 337
+  damage @hand_cannon_hurt
+gun hand_cannon P2_PEACEMAKER
+  named "P-50"
+  title "Hand Cannon"
+  about "Four shots, each worth a magazine of a normal sidearm. Hold on tight."
+  fires @hand_cannon_round
+  set ProjectileWeapon.fire_rate.1 140
+  scale WeaponData.recoil_climb_vertical 5
+  scale WeaponData.recoil_drift_vertical 3
+  scale WeaponData.ergonomics 0.6
+  clip 4
+  spare 6
+
+hurt sawnoff_hurt 375 1.4
+blast sawnoff_blast 361
+  damage @sawnoff_hurt
+  radius 3 7 10
+round sawnoff_one 280
+  hits @sawnoff_blast
+  ends @sawnoff_blast
+  scale ProjectileSettings.velocity 0.75
+round sawnoff_both 280
+  hits @sawnoff_blast
+  ends @sawnoff_blast
+  scale ProjectileSettings.velocity 0.75
+  set ProjectileSettings.pellet_count 2
+gun sawnoff_gl P2_PEACEMAKER
+  named "GP-2"
+  title "Sawn-Off Grenade Launcher"
+  about "Two fat barrels and six more grenades. V changes between one barrel and both at once. It does not throw far."
+  fires @sawnoff_one
+  set ProjectileWeapon.fire_rate.1 120
+  scale WeaponData.recoil_climb_vertical 5
+  scale WeaponData.horizontal_spread 3
+  clip 2
+  spare 3
+  swap "ONE BARREL" @sawnoff_one 0.5 1
+  swap "BOTH BARRELS" @sawnoff_both 0.5 2
+  swap_key V 0.3
+
+# ---------------------------------------------------------------- emplacements and defenses
+
+hurt siege_gun_hurt 445 1.1
+blast siege_gun_blast 176
+  damage @siege_gun_hurt
+round siege_gun_shell 13
+  hits @siege_gun_blast
+part siege_gun 0x0E977C49DB7604F9
+  named "E/HG-120"
+  title "Siege Gun"
+  about "A gun for 120mm shells."
+  set ProjectileWeapon.projectile @siege_gun_shell
+  set ProjectileWeapon.fire_rate.1 18
+  set WeaponMagazine.capacity 15
+  set WeaponMagazine.starting_magazines 0
+  scale Health.health 1.5
+  scale Turret.yaw_speed 0.4
+  scale Turret.pitch_speed 0.5
+call siege_gun_call EMG101_HMG_EMPLACEMENT
+  title "Siege Gun"
+  about "A manned gun that fires 120mm shells. Fifteen of them, three seconds apart."
+  code LULDRR
+  cooldown 360
+  drops @siege_gun 0x73F8498BFFDCF415
+
+part ac_nest 0x0E977C49DB7604F9
+  named "E/AC-30"
+  title "Autocannon Nest"
+  about "Autocannon rounds from behind mech-grade armor."
+  set ProjectileWeapon.projectile @ac30
+  set ProjectileWeapon.fire_rate.1 260
+  set WeaponMagazine.capacity 240
+  scale Health.health 2.5
+  set Health.armor 4
+  scale Turret.yaw_speed 0.55
+call ac_nest_call EMG101_HMG_EMPLACEMENT
+  title "Autocannon Nest"
+  about "A manned autocannon with 240 rounds and thick armor. It turns slowly, and nothing covers your back."
+  code LULRDU
+  cooldown 300
+  drops @ac_nest 0x73F8498BFFDCF415
+
+hurt mortar380_hurt 444 0.8
+blast mortar380_blast 94
+  damage @mortar380_hurt
+  radius 6 13 18
+round mortar380_shell 346
+  hits @mortar380_blast
+part mortar380 AM12_MORTAR_SENTRY
+  named "A/M-380"
+  title "Heavy Mortar Sentry"
+  set ProjectileWeapon.projectile @mortar380_shell
+  set ProjectileWeapon.fire_rate.1 7.5
+  set WeaponMagazine.capacity 12
+  set WeaponMagazine.starting_magazines 0
+  scale Health.health 1.3
+call mortar380_call AM12_MORTAR_SENTRY
+  title "Heavy Mortar Sentry"
+  about "380mm shells, one every 8 seconds, twelve in all. It does not care who stands where they land."
+  code LULUDD
+  cooldown 300
+  drops @mortar380 0x73F8498BFFDCF415
+
+part big_shield FX12_SHIELD_GENERATOR_RELAY
+  named "FX-24"
+  title "Heavy Shield Relay"
+  scale Shield.radius 1.6
+  scale Shield.durability 2.5
+  scale HellpodPayload.lifetime 0.5
+call big_shield_call FX12_SHIELD_GENERATOR_RELAY
+  title "Heavy Shield Relay"
+  about "A larger dome that takes two and a half times the punishment, for half as long."
+  code LULLRD
+  cooldown 150
+  drops @big_shield 0x73F8498BFFDCF415
+
+# Three panels in a shallow arc in front of the post, each 3 m wide, 0.4 m thick and 1.7 m high, and ammo behind them.
+part shield_wall FX12_SHIELD_GENERATOR_RELAY
+  named "FX-W3"
+  title "Shield Wall"
+  set Shield.radius 2
+  scale Shield.durability 0.5
+  set HellpodPayload.lifetime 180
+  solid 0 1.8 0.85 3 0.4 1.7 0
+  solid -2.75 1.15 0.85 3 0.4 1.7 25
+  solid 2.75 1.15 0.85 3 0.4 1.7 -25
+  feeds 3 20 0.5 6
+call shield_wall_call FX12_SHIELD_GENERATOR_RELAY
+  title "Shield Wall"
+  about "A solid wall to stand behind for three minutes, with ammo on its back. It blocks your way too."
+  code LUDLRU
+  cooldown 180
+  drops @shield_wall 0x73F8498BFFDCF415
+
+# ---------------------------------------------------------------- grenades
+
+# A bomb that sticks: the grenade's own blast is only a tap, and starts the strike that rides on what it hit.
+hurt tap_hurt 358 0.05
+blast buster_tap 342
+  damage @tap_hurt
+  radius 0.2 0.3 0.3
+hurt buster_hurt 381 3
+  set DamageInfo.armor_penetration.0 9
+  set DamageInfo.armor_penetration.1 9
+  set DamageInfo.armor_penetration.2 9
+  set DamageInfo.demolition 60
+blast buster_blast 248
+  damage @buster_hurt
+  radius 2.5 5 7
+strike buster_fuse
+  after @buster_tap
+  sticks
+  stage 2.5 point 0 0 1 0 blast @buster_blast
+gun bunker_buster G16_IMPACT
+  named "G-90"
+  title "Bunker-Buster Charge"
+  about "It grips what it hits, bores in for two and a half seconds and opens bunkers and thick armor. You carry two."
+  set Explosive.explosion @buster_tap
+  set Throwable.starting_count 2
+  set Throwable.max_count 2
+  set Throwable.count_from_supply 1
+
+blast sticky_tap 342
+  damage @tap_hurt
+  radius 0.2 0.3 0.3
+hurt sticky_hurt 421 0.7
+blast sticky_blast 193
+  damage @sticky_hurt
+  radius 5 11 16
+strike sticky_fuse
+  after @sticky_tap
+  sticks
+  stage 6 point 0 0 1 0 blast @sticky_blast
+gun sticky_bomb G16_IMPACT
+  named "G-72"
+  title "Big Sticky Bomb"
+  about "It holds on to whatever it hits for six seconds, then takes the whole patrol with it. A short throw, and you carry two."
+  set Explosive.explosion @sticky_tap
+  set Throwable.starting_count 2
+  set Throwable.max_count 2
+  set Throwable.count_from_supply 1
+  scale Throwable.launch_distance_max 0.6
+
+hurt crack_hurt 335 0.3
+blast crack_blast 257
+  damage @crack_hurt
+  radius 1.5 3 4
+hurt bomblet_hurt 375 0.8
+blast bomblet_blast 361
+  damage @bomblet_hurt
+  radius 2 5 6
+strike cluster_scatter
+  after @crack_blast
+  stage 0.4 scatter 9 0 12 0.07 blast @bomblet_blast
+gun cluster_grenade G6_FRAG
+  named "G-12C"
+  title "Cluster Grenade"
+  about "The cage bursts and scatters twelve bomblets over 9 metres. They do not know who their friends are. You carry three."
+  set Explosive.explosion @crack_blast
+  set Throwable.starting_count 3
+  set Throwable.max_count 3
+  set Throwable.count_from_supply 1
+
+# ---------------------------------------------------------------- what you wear
+
+part ammo_hauler B1_SUPPLY_PACK
+  named "B-9"
+  title "Ammo Hauler"
+  about "More than twice the boxes of a Supply Pack."
+  set Deposit.capacity 9
+  set Deposit.start_amount 9
+  slow 0.85
+part ammo_hauler_rack 0x31400A6A3003E29C
+  set HellpodRack.slot0_item @ammo_hauler
+  set HellpodRack.slot1_item @ammo_hauler
+call ammo_hauler_call B1_SUPPLY_PACK
+  title "Ammo Hauler"
+  about "A Supply Pack with nine boxes. You sprint slower with it on your back."
+  code LLULDR
+  cooldown 480
+  needs B1_SUPPLY_PACK
+  drops @ammo_hauler_rack 0x73F8498BFFDCF415
+
+# HellForge cannot add armor yet, so the plates come as a backpack.
+part siege_plates B1_SUPPLY_PACK
+  named "SA-100"
+  title "Siege Plates"
+  about "Layered plates with a frame that carries them."
+  set Deposit.capacity 1
+  set Deposit.start_amount 1
+  armor 0.55
+  slow 0.75
+part siege_plates_rack 0x31400A6A3003E29C
+  set HellpodRack.slot0_item @siege_plates
+  set HellpodRack.slot1_item @siege_plates
+call siege_plates_call B1_SUPPLY_PACK
+  title "Siege Plates"
+  about "Super heavy plates to strap on. Barely more than half of the damage gets through, and you sprint a quarter slower. They take the place of a backpack."
+  code LLULRU
+  cooldown 480
+  needs B1_SUPPLY_PACK
+  drops @siege_plates_rack 0x73F8498BFFDCF415
+
+booster heavy_crew VITALITY_ENHANCEMENT
+  title "Heavy Crew"
+  about "The whole squad shrugs off half of the damage from blasts and has a third less recoil."
+  steady 0.5 0.65
+
+# ---------------------------------------------------------------- strikes. The full broadside belongs to the Flagship mod.
+
+hurt spinal_hurt 446 0.7
+blast spinal_blast 248
+  damage @spinal_hurt
+  radius 4 8 10
+strike spinal_run
+  warn 3 "SPINAL LANCE"
+  stage 3 line 150 2 50 0.06 blast @spinal_blast
+  stage 3.4 line 150 5 20 0.15 blast 63
+call spinal_call ORBITAL_LASER
+  title "Spinal Lance"
+  about "The flagship's beam gun carves a burning line 150 m long, straight ahead of your throw."
+  code LRRUDL
+  cooldown 420
+  uses 2
+  runs @spinal_run
+
+hurt final_hurt 421 4
+  set DamageInfo.demolition 100
+blast final_blast 193
+  damage @final_hurt
+  radius 25 45 70
+strike final_run
+  warn 20 "FINAL PROTOCOL"
+  stage 20 point 0 0 1 0 blast 343
+  stage 21.5 point 0 0 1 0 blast @final_blast
+  stage 21.8 ring 14 3 8 0.05 blast 193
+  stage 22.3 ring 30 4 14 0.05 blast 94
+call final_call ORBITAL_380MM_BARRAGE
+  title "Final Protocol"
+  about "One missile that drills into the ground and goes off there. You have 20 seconds to be more than 70 m away. Once each mission."
+  code LRRDDUD
+  cooldown 60
+  uses 1
+  runs @final_run

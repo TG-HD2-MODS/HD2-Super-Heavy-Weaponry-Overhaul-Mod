@@ -1,0 +1,67 @@
+# Super Heavy Gear
+
+Pre-Release Build 1
+
+Mechs, tanks, support weapons, emplacements, guns, grenades and strikes that hit harder than normal gear, and pay for it by being slow, heavy or short on ammo.
+
+**Requires [Siegeworks](../../siegeworks/README.md).** For HellForge 0.6.0-nightly.20261221. Nothing here has run in the game yet, and the numbers are a first guess.
+
+For now everything wears the look of the gear it is made from. The models in [the pictures](../../docs/pictures/gear) are not in yet.
+
+## Stratagems
+
+They stand under their own heading, SUPER HEAVY.
+
+| Stratagem | Code | Cooldown | Uses | |
+|---|---|---|---|---|
+| **Bulwark Exosuit** | ← ↑ → ↓ ↓ → | 10:00 | 2 | A mech with a 155mm howitzer: high explosive, armor piercing or fire, picked with 1. It cannot walk while the howitzer fires. |
+| **Grasshopper Exosuit** | ← ↑ ↑ ↓ → ↑ | 10:00 | 2 | A mech that jumps. 1 and 2 turn the drum on the left and the right arm, Space fires the jets, and one load of ammo feeds all three guns of an arm. |
+| **Thresher Exosuit** | ← ↑ → → ← ← | 10:00 | 2 | Two eight-barrel miniguns and 4,000 rounds. It stands still while they fire, turns slowly, and has nothing against heavy armor. |
+| **Furnace Exosuit** | ← ↑ ↓ ↓ → → | 9:00 | 2 | A walking furnace. The left arm throws burning fuel, the right one melts armor with thermite lances. Neither reaches past 35 m. |
+| **Heavy Dropship: Bastion** | ← ← ↑ ↑ ↓ → | 12:00 | 1 | A Bastion under the belly of an armed dropship, which stays for 45 seconds and covers the landing. |
+| **Heavy Dropship: Cover** | ← ← ↑ → ↑ ↓ | 6:00 | 3 | An armed dropship without cargo. It circles the beacon for 45 seconds and fires its 30mm guns at what it sees. |
+| **Phalanx Siege Tank** | ← → ↓ ↓ ↑ ↑ | 12:00 | 1 | Both cannons fire at once. The racks at its back hand ammo to anyone standing within 7 m, twelve times. It steers slowly. |
+| **Bastion Magna** | ← → ↓ ↑ ↓ ← | 15:00 | 1 | A 203mm gun and thicker armor on a Bastion. It loads and steers at half the speed, and there is one for each mission. |
+| **Hailstorm Rocket Tank** | ← → ↑ ← ↑ → | 12:00 | 1 | Rockets in an arc, 24 to a load, for what stands behind cover. The rockets do not arm within 15 m, and the armor is thin. |
+| **Land Fortress** | ← → ↓ → ↓ → | 20:00 | 1 | The heaviest thing on tracks: twin cannons, a bridge gun, a battery on each side and ammo for the squad. It barely turns, and there is one for each mission. |
+| **Shoulder Tank Cannon** | ← ← → ↑ ↓ ↓ | 8:00 | any | A Recoilless Rifle that fires the Bastion's shell. Three shells, and half again the time to load. |
+| **Gatling Autocannon** | ← ← → ↓ ↑ → | 8:00 | any | Autocannon rounds at 380 a minute. You stand still while it fires, it holds 90, and you carry two spare belts at most. |
+| **Heavy Laser** | ← ← → ← ↑ ↓ | 8:00 | any | Nearly twice the damage of a Laser Cannon. It overheats twice as fast and has only two heat sinks. |
+| **Siege Gun** | ← ↑ ← ↓ → → | 6:00 | any | A manned gun that fires 120mm shells. Fifteen of them, three seconds apart. |
+| **Autocannon Nest** | ← ↑ ← → ↓ ↑ | 5:00 | any | A manned autocannon with 240 rounds and thick armor. It turns slowly, and nothing covers your back. |
+| **Heavy Mortar Sentry** | ← ↑ ← ↑ ↓ ↓ | 5:00 | any | 380mm shells, one every 8 seconds, twelve in all. It does not care who stands where they land. |
+| **Heavy Shield Relay** | ← ↑ ← ← → ↓ | 2:30 | any | A larger dome that takes two and a half times the punishment, for half as long. |
+| **Shield Wall** | ← ↑ ↓ ← → ↑ | 3:00 | any | A solid wall to stand behind for three minutes, with ammo on its back. It blocks your way too. |
+| **Ammo Hauler** | ← ← ↑ ← ↓ → | 8:00 | any | A Supply Pack with nine boxes. You sprint slower with it on your back. |
+| **Siege Plates** | ← ← ↑ ← → ↑ | 8:00 | any | Super heavy plates to strap on. Barely more than half of the damage gets through, and you sprint a quarter slower. They take the place of a backpack. |
+| **Spinal Lance** | ← → → ↑ ↓ ← | 7:00 | 2 | The flagship's beam gun carves a burning line 150 m long, straight ahead of your throw. |
+| **Final Protocol** | ← → → ↓ ↓ ↑ ↓ | 1:00 | 1 | One missile that drills into the ground and goes off there. You have 20 seconds to be more than 70 m away. Once each mission. |
+
+## In the armory
+
+| Gun or grenade | |
+|---|---|
+| **BR-150 Belt-Fed Battle Rifle** | A battle rifle with a 150-round box. V changes the ammo: ball, armor piercing, high explosive or incendiary. A special round takes the place of three. |
+| **SG-50 Heavy Slug Cannon** | A Slugger with one huge bore. Four slow slugs and a kick like a hellpod. |
+| **SG-30 Drum-Fed Explosive Shotgun** | Three small blasts with each shot. They hurt you too when they go off close by, and you carry three spare drums. |
+| **P-50 Hand Cannon** | Four shots, each worth a magazine of a normal sidearm. Hold on tight. |
+| **GP-2 Sawn-Off Grenade Launcher** | Two fat barrels and six more grenades. V changes between one barrel and both at once. It does not throw far. |
+| **G-90 Bunker-Buster Charge** | It grips what it hits, bores in for two and a half seconds and opens bunkers and thick armor. You carry two. |
+| **G-72 Big Sticky Bomb** | It holds on to whatever it hits for six seconds, then takes the whole patrol with it. A short throw, and you carry two. |
+| **G-12C Cluster Grenade** | The cage bursts and scatters twelve bomblets over 9 metres. They do not know who their friends are. You carry three. |
+
+**Heavy Crew**, a booster: the whole squad shrugs off half of the damage from blasts and has a third less recoil.
+
+## Keys
+
+1 and 2 change the left and right arm of a mech, Space jumps, and V changes the ammo of the battle rifle and the sawn-off launcher.
+
+## Known limits
+
+- Does not work together with EXOLab: the game has too little room for the mechs of both.
+- The Land Fortress has the seats of the Maelstrom it is made from. HellForge can't add seats.
+- Everything is made from free gear, so nobody needs a warbond for it.
+
+## Credits
+
+Made by TG. Runs on HellForge.

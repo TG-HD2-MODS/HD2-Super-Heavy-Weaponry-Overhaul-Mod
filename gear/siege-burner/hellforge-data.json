@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "patches": [
+    { "package": "tg/siege_burner/listed", "load": "request", "resources": [
+      {"texture": "textures/listed.png", "name": "tg/siege_burner/listed", "format": "bc1"}
+    ] }
+  ]
+}

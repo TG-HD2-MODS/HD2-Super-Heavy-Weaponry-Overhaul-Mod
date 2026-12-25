@@ -7,6 +7,7 @@ using ProfileStore = HellForge.LocalBackend.ProfileStore;
 foreach (var folder in args)
 {
     var mod = ModCatalog.Parse(folder, EntityProfile.Current);
+    if (!mod.NeedsLoader && mod.CodeDll == null) throw new Exception($"{mod.Id}: HellForge would not show it to other mods");
     using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(folder, "hellforge-data.json")));
     var units = 0; long bytes = 0;
     foreach (var r in doc.RootElement.GetProperty("patches").EnumerateArray().SelectMany(p => p.GetProperty("resources").EnumerateArray()))

@@ -2,7 +2,7 @@
 
 Heavy weapons, vehicles, stratagems and a flagship for Helldivers 2, on HellForge. Everything new hits harder than normal gear and pays for it by being slow, heavy or short on ammo. The normal gear stays as it is.
 
-**Status:** early work in progress. The ship menu and the flagship's rooms are built but have not run in the game yet. The heavy gear exists as models only. There is no release yet.
+**Status:** early work in progress. The ship menu and the flagship's rooms are built but have not run in the game yet. All the heavy gear is written and has not run in the game either; it still wears the look of the gear it is based on. There is no release yet.
 
 **The plan: [docs/plan.md](docs/plan.md).** It has every idea, what is done, what comes next and what is still open.
 
@@ -21,9 +21,11 @@ These are concept models. They are being rebuilt at finished quality.
 | [Shipyard](shipyard/README.md) | A ship menu in Ship Management. It swaps the inside of the Super Destroyer for another ship, and sells ships | Pre-Release Build 3, not run in game |
 | [Flagship](ships/flagship/README.md) | A 3,600 m flagship: sixteen rooms, eight hellpod places, a hangar and three orbital strikes | Pre-Release Build 8, not run in game |
 | [Drill Hall](ships/drill-hall/README.md) | A small free ship for testing, and the example to copy for new ships | Pre-Release Build 3, not run in game |
-| Heavy gear | 33 weapons, vehicles, stratagems and extras | Concept models |
+| [Siegeworks](siegeworks/README.md) | Runs heavy gear from text files: arms that swap weapons, jump jets, timed strikes, bombs that stick, solid walls | Pre-Release Build 1, not run in game |
+| [Super Heavy Gear](gear/super-heavy/README.md) | The mechs, tanks, guns, grenades and strikes | Pre-Release Build 1, not run in game |
+| [Siege Burner](gear/siege-burner/README.md) | One strike with a 60 m deadly radius, as an add-on | Pre-Release Build 1, not run in game |
 
-Flagship and Drill Hall **require** Shipyard. Everything targets HellForge 0.6.0-nightly.20261221 (SDK 23, game build 25480438). In co-op everyone needs the same mods.
+Flagship and Drill Hall **require** Shipyard. Super Heavy Gear and Siege Burner **require** Siegeworks. Everything targets HellForge 0.6.0-nightly.20261221 (SDK 23, game build 25480438). In co-op everyone needs the same mods.
 
 ## What is where
 
@@ -32,15 +34,18 @@ Flagship and Drill Hall **require** Shipyard. Everything targets HellForge 0.6.0
 | `docs/` | [the plan](docs/plan.md), [the tests to do in game](docs/in-game-tests.md), [the look](docs/style.md) and pictures |
 | `shipyard/` | the ship menu and ship swapping, with its source in `src/` |
 | `ships/` | the ships. They are mods without code; [MAKING-A-SHIP.md](shipyard/MAKING-A-SHIP.md) explains how to add one |
-| `tools/` | `ship.py` makes, checks and packs ships, `hologram.py` draws their previews |
-| `tests/` | `run.sh <HellForge source folder>` runs every check outside the game and builds `shipyard.dll` |
+| `siegeworks/` | the gear framework, with its source in `src/` |
+| `gear/` | the gear. These are mods without code; [MAKING-GEAR.md](siegeworks/MAKING-GEAR.md) explains how to add some |
+| `tools/` | `ship.py` makes, checks and packs ships, `hologram.py` draws their previews, `gear.py` checks gear |
+| `tests/` | `run.sh <HellForge source folder>` runs every check outside the game and builds the two DLLs |
 | `art/` | the models of the flagship's outside, and the Blender scripts for the flagship and the gear |
 
-`shipyard.dll` is not in the repo. `tests/run.sh` builds it.
+`shipyard.dll` and `siegeworks.dll` are not in the repo. `tests/run.sh` builds them.
 
 ## Credits
 
 - Made by TG.
-- Shipyard is built on the [Developer Section](https://github.com/riggs11/deck-crew-developer-section) by **Riggs**, its original author, and the **Deck Crew Modding Team**: standing on solid floors and walls, the teleport, moving the ship's stations, and places that open menus. This is a modified version of those parts, not the original. See [LICENSE](shipyard/LICENSE) and [NOTICE](shipyard/NOTICE).
+- Shipyard is built on the [Developer Section](https://github.com/riggs11/deck-crew-developer-section) by **Riggs**, its original author, and the **Deck Crew Modding Team**: standing on solid floors and walls, the teleport, moving the ship's stations, and places that open menus. This is a modified version of those parts, not the original. See [LICENSE](shipyard/LICENSE) and [NOTICE](shipyard/NOTICE). The solid walls in Siegeworks come from it too.
+- How a mech leaves the ground was learned from [EXOLab](https://www.nexusmods.com/helldivers2/mods/18972).
 - The stencil lettering on the gear is Saira Stencil One by Omnibus-Type, under the [SIL Open Font License](art/gear/source/stencil-OFL.txt).
 - Runs on HellForge.
