@@ -28,6 +28,8 @@ Separate from the ship. Siegeworks and Super Heavy Gear only, without EXOLab.
 5. The Grasshopper mech: does Space lift it, how high, does it land on its feet, do 1 and 2 swap?
 6. The Phalanx and the dropship. Then the shield wall: does it stop you, an enemy, a bullet?
 
+HellForge refuses all new stratagems together if one of them copies something players cannot pick. If the whole heading is missing, the log names the reason, and `off.txt` leaves that one out.
+
 If the game closes at the start, leave pieces out with `off.txt` (see the Siegeworks README), mechs first.
 
 ## Checks to make from the logs of that test

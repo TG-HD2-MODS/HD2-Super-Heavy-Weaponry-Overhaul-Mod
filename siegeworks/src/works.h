@@ -61,7 +61,8 @@ typedef struct Item
     float cooldown;
     int uses;
     uint32_t traits, category, beacon;
-    uint64_t icon;
+    uint64_t icon;                      /* a booster's. A call's: the stratagem of the game whose icon it has */
+    uint64_t untag;                     /* tags of its base a part loses */
     Edit edits[MAX_EDITS]; int edits_n;
     Mounted mounts[MAX_MOUNTS]; int mounts_n;
     /* what runs here */
@@ -96,6 +97,7 @@ int GearParse(Gear* gear, const char* text, char* why, size_t why_size);
 void ContentAdd(const HfApi* hf, HfMod* mod);
 void ContentRows(HfMod* mod);       /* rounds, blasts and damage are in their tables */
 void ContentEntities(HfMod* mod);   /* entity records can be written */
+void ContentIcons(HfMod* mod);      /* every update: the calls' icons, once the game has loaded its stratagems */
 uint64_t RefId(Ref ref);            /* 0: none, or that item was not added */
 int RefGood(Ref ref);               /* 0: it names an item that was not added */
 

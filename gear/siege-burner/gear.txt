@@ -13,7 +13,11 @@ strike burner_run
   stage 13 ring 32 3 12 0.06 blast @burner_fire
   stage 13.8 ring 50 4 18 0.06 blast @burner_fire
   stage 13 point 60 150 20 1 burn STATUS_FIRE
-call siege_burner_call ORBITAL_380MM_BARRAGE
+call siege_burner_call ORBITAL_SMOKE_STRIKE
+  icon ORBITAL_380MM_BARRAGE
+  category OFFENSIVE
+  beacon RED
+  traits ORBITAL EXPLOSIVE ANTI_TANK
   title "Siege Burner"
   about "Nothing within 60 m lives, and what is left burns for 20 seconds, friends too. Twelve seconds to run. Two for each mission."
   code LRRLDDU

@@ -221,6 +221,9 @@ part dropship_turret PELICAN_TURRET
   set ProjectileWeapon.projectile @ac30
   set ProjectileWeapon.fire_rate.1 260
   set WeaponMagazine.capacity 2000
+  set WeaponData.recoil_climb_horizontal 0
+  set WeaponData.recoil_climb_vertical 0
+  untag NO_KILL_CREDIT
 flight_plan dropship_flight PELICAN_TRANSPORT
   flight 45 25 35 1 0 0 0
 part dropship PELICAN_TRANSPORT
@@ -803,7 +806,11 @@ strike spinal_run
   warn 3 "SPINAL LANCE"
   stage 3 line 150 2 50 0.06 blast @spinal_blast
   stage 3.4 line 150 5 20 0.15 blast 63
-call spinal_call ORBITAL_LASER
+call spinal_call ORBITAL_SMOKE_STRIKE
+  icon ORBITAL_LASER
+  category OFFENSIVE
+  beacon RED
+  traits ORBITAL EXPLOSIVE ANTI_TANK
   title "Spinal Lance"
   about "The flagship's beam gun carves a burning line 150 m long, straight ahead of your throw."
   code LRRUDL
@@ -822,7 +829,11 @@ strike final_run
   stage 21.5 point 0 0 1 0 blast @final_blast
   stage 21.8 ring 14 3 8 0.05 blast 193
   stage 22.3 ring 30 4 14 0.05 blast 94
-call final_call ORBITAL_380MM_BARRAGE
+call final_call ORBITAL_SMOKE_STRIKE
+  icon ORBITAL_380MM_BARRAGE
+  category OFFENSIVE
+  beacon RED
+  traits ORBITAL EXPLOSIVE ANTI_TANK
   title "Final Protocol"
   about "One missile that drills into the ground and goes off there. You have 20 seconds to be more than 70 m away. Once each mission."
   code LRRDDUD

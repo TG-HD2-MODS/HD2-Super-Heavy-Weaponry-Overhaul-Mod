@@ -83,6 +83,7 @@ A field is a record and its field, such as `WeaponMagazine.capacity`. The third 
 | `solid X Y Z WIDE DEEP HIGH TURN` | a solid box, in metres from its middle, put up once it stands still |
 | `armor SHARE`, `slow SHARE` | for a backpack: what is left of the damage and of the sprint |
 | `wears MODEL NODE X Y Z TURN SIZE` | a model of yours that moves with a node of it (`-` for the whole) |
+| `untag TAG` | takes a tag of its base off, such as `NO_KILL_CREDIT` |
 | `bare` | hides its own model, when yours is on |
 
 Swapping changes the round, not the gun: give the arm the fastest rate of fire any of its weapons needs, and let `SECONDS` slow the others down. Keep the game's own weapon as the base of the arm, because the sound and muzzle flash stay.
@@ -95,7 +96,8 @@ Swapping changes the round, not the gun: give the arm the fastest rate of fire a
 | `cooldown SECONDS`, `uses N` | |
 | `drops THING CARRIER` | what comes down and what brings it. A vehicle: `@my_mech PELICAN_TRANSPORT`. A hellpod: `@my_sentry 0x73F8498BFFDCF415`. An aircraft with nothing under it: `- @my_dropship` |
 | `needs ITEM` | the item whose files it loads, for support weapons and backpacks |
-| `runs STRIKE` | a strike of the file instead |
+| `runs STRIKE` | a strike of the file instead. Copy `ORBITAL_SMOKE_STRIKE`: other strikes still bring their own shells |
+| `icon STRATAGEM` | the icon of another of the game's stratagems |
 | `category`, `beacon`, `traits` | as the stratagem screen shows it |
 
 ## Words for a strike
