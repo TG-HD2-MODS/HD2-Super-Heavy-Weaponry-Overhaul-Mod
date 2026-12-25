@@ -21,7 +21,7 @@ These are concept models. They are being rebuilt at finished quality.
 | [Shipyard](shipyard/README.md) | A ship menu in Ship Management. It swaps the inside of the Super Destroyer for another ship, and sells ships | Pre-Release Build 3, not run in game |
 | [Flagship](ships/flagship/README.md) | A 3,600 m flagship: sixteen rooms, eight hellpod places, a hangar and three orbital strikes | Pre-Release Build 8, not run in game |
 | [Drill Hall](ships/drill-hall/README.md) | A small free ship for testing, and the example to copy for new ships | Pre-Release Build 3, not run in game |
-| Heavy gear | 34 weapons, vehicles, stratagems and extras | Concept models |
+| Heavy gear | 33 weapons, vehicles, stratagems and extras | Concept models |
 
 Flagship and Drill Hall **require** Shipyard. Everything targets HellForge 0.6.0-nightly.20261221 (SDK 23, game build 25480438). In co-op everyone needs the same mods.
 
