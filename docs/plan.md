@@ -7,7 +7,7 @@ Updated 2026-12-25. ✓ done, ▶ under way, ○ to do.
 One overhaul with a wide variety of heavy gear, and a flagship that is to a Super Destroyer what the Executor is to an Imperial Star Destroyer.
 
 - **Strong with drawbacks.** Everything hits harder than normal gear, and is slow, heavy or short on ammo. The normal gear is untouched.
-- **All 34 ideas stay in.** The ones HellForge can't do yet wait at the end.
+- **All 33 pieces of gear stay in.** The ones HellForge can't do yet wait at the end. No new enemies.
 - **It looks like Super Earth made it.** See [the look](style.md).
 - **More ships later.** The ship menu takes new ships as add-ons, without new code.
 
@@ -19,7 +19,7 @@ One overhaul with a wide variety of heavy gear, and a flagship that is to a Supe
 | Flagship inside | 16 rooms, 8 hellpod places, 4 working stations, hangar | Any run in the game; Eagle One; a use for the newer rooms |
 | Flagship outside | Finished hull model | Showing it in orbit |
 | Flagship strikes | Broadside, Siege Shell and Fire Curtain are written | Any run in the game; two more strikes |
-| Heavy gear | 34 concept models | Finished models; all stats and code |
+| Heavy gear | 33 models in the game's style | Versions light enough for the game; all stats and code |
 
 ## The steps
 
@@ -36,10 +36,11 @@ The order is a proposal. Steps 1 and 2 don't depend on each other and run side b
 
 ### 2. Finished gear models ▶
 
-- ✓ Concept models of all 34 ideas
-- ▶ Work out the style from the game's own models
-- ○ One gun, one mech and one tank at finished quality, for approval
-- ○ The other 31 in the approved style
+- ✓ Concept models of the first ideas
+- ✓ Work out the style from the game's own models
+- ✓ One gun, one mech and one tank at finished quality
+- ✓ The other 30 in the same style
+- ○ Changes after looking at all 33
 - ○ Bring each one down to a triangle count the game can carry, with the game's own paint material
 
 **Done when** the first three are approved. The rest follow in the order of steps 3 to 5.
@@ -105,7 +106,6 @@ Made from parts the game already has, with new stats, rounds and blasts.
 | [380mm mortar sentry](pictures/gear/mortar.jpg) ★ | Sentry | Mortar Sentry lobbing 380mm blasts | One shell every 8 seconds, long minimum range, 12 shells |
 | [Bigger shield](pictures/gear/shield_relay.jpg) | Stratagem | Shield Relay with a larger, tougher dome | Half the lifetime |
 | [Heavy Bastion](pictures/gear/heavy_bastion.jpg) ★ | Tank | Bastion with more health and a larger shell blast | A third slower, 1 use |
-| Heavier enemies ([Automaton](pictures/gear/heavy_bot.jpg), [Terminid](pictures/gear/heavy_bug.jpg)) | Enemies | Tougher copies of existing enemies, in squads of their own | They are the drawback |
 | [Selectable ammo](pictures/gear/ammo_trio.jpg) ★ | Our own guns | High-explosive, armor-piercing or fire rounds, with a picker screen of our own | Special rounds cost a third of the ammo |
 
 ### Hard
@@ -123,6 +123,7 @@ Needs a new model in the game, a lot of our own code, or research that may fail.
 | [Rocket artillery tank](pictures/gear/rocket_tank.jpg) | Tank | Testing whether a tank's gun can fire rockets in an arc |
 | [Double-minigun mech](pictures/gear/mech_minigun.jpg) | Mech | New weapon arms. Drawback: slow walk, no close defense |
 | [Howitzer mech](pictures/gear/mech_howitzer.jpg) that plants its feet | Mech | A howitzer arm, and code for the planting. Drawback: can't move while firing |
+| Jump mech | Mech | Code for the jump pack, and arms that swap between three weapons each. Drawback: jumping burns fuel, swapping takes a moment |
 | [Flame and thermite mech](pictures/gear/mech_flame.jpg) | Mech | Flame arms. Drawback: short range, fuel runs dry |
 | [Heavy dropship](pictures/gear/dropship.jpg) ★ | Transport | The flagship's own armed dropship for mechs and tanks. Drawback: slow to arrive, can be shot down |
 | [Solid shield wall](pictures/gear/shield_wall.jpg) | Stratagem | A new model with collision |
