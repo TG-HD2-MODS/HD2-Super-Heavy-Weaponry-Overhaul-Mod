@@ -231,7 +231,8 @@ static int Property(Line* l, Item* it)
     }
     if (IS("cooldown", OF(K_CALL))) return !WRONG && Floats(l, 1, 1, 1, 3600, &it->cooldown);
     if (IS("uses", OF(K_CALL))) { if (WRONG || !Number(l, 1, -1, 99, &v)) return 0; it->uses = (int)v; return 1; }
-    if (IS("icon", OF(K_BOOSTER))) { Ref r; if (WRONG || !Reference(l, 1, NULL, &r)) return 0; it->icon = r.value; return 1; }
+    if (IS("icon", OF(K_BOOSTER) | OF(K_CALL))) { Ref r; if (WRONG || !Reference(l, 1, it->kind == K_CALL ? "STRATAGEM" : NULL, &r)) return 0; it->icon = r.value; return 1; }
+    if (IS("untag", ENTITIES)) { Ref r; if (WRONG || !Reference(l, 1, "TAG", &r)) return 0; it->untag |= r.value; return 1; }
     if (IS("drops", OF(K_CALL)))
     {
         if (WRONG || l->n < 2 || l->n > 9) return Refuse(l, "1 to 8 things belong after", w);

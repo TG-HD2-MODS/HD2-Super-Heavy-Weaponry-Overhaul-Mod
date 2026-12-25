@@ -42,13 +42,19 @@ static void Change(const HfApi* hf, HfMod* mod, const Item* it)
     }
 }
 
+static void Untag(const HfApi* hf, HfMod* mod, const Item* it)
+{
+    for (int bit = 0; bit < 64; bit++)
+        if ((it->untag >> bit & 1) && hf->set_tag(mod, it->entity, 1ull << bit, 0) != 0) hf->log(mod, "%s: tag %d was NOT taken off: %s", it->key, bit, hf->last_log(mod));
+}
+
 static void AddPart(const HfApi* hf, HfMod* mod, Item* it)
 {
     for (int i = 0; i < it->mounts_n; i++) it->mount_defs[i] = (HfMountDef){.slot = it->mounts[i].slot, .resource = RefId(it->mounts[i].ref)};
     it->def = (HfEntityDef){.size = sizeof it->def, .name = it->name, .base = it->base.value, .own_all = 1, .mount = it->mounts_n > 0 ? it->mount_defs : NULL, .behaviour_id = (uint32_t)RefId(it->flies), .model_from = RefId(it->model),
                             .title = Said(it->title), .designation = Said(it->named), .description = Said(it->about)};
     it->id = it->entity = hf->register_entity(mod, &it->def);
-    if (it->id != 0) Change(hf, mod, it);
+    if (it->id != 0) { Change(hf, mod, it); Untag(hf, mod, it); }
 }
 
 static void AddGun(const HfApi* hf, HfMod* mod, Item* it)
@@ -58,7 +64,7 @@ static void AddGun(const HfApi* hf, HfMod* mod, Item* it)
     it->id = hf->add_weapon(mod, &w);
     it->entity = it->id != 0 ? hf->weapon_entity((uint32_t)it->id) : 0;
     if (it->entity == 0) it->id = 0;
-    else Change(hf, mod, it);
+    else { Change(hf, mod, it); Untag(hf, mod, it); }
 }
 
 static void AddCall(const HfApi* hf, HfMod* mod, Item* it, uint32_t under, int place)
@@ -203,6 +209,33 @@ static void Scale(HfMod* mod, Item* it, Edit* e, uint8_t* record)
     e->last = Get(at, &e->field);
     e->written = 1;
     HF_API(mod)->log(mod, "%s: %s.%u %g -> %g", it->key, e->name, e->field.offset, was, e->last);
+}
+
+/* A strike is added on the smoke strike, the only base known to bring nothing of its own down, so it gets its icon from here. */
+#define VANILLA_ROWS 0x37CB600u /* game.dll: a pointer to each stratagem's row, by type */
+#define ROW_ICON 0xB0
+void ContentIcons(HfMod* mod)
+{
+    static int done;
+    static float waited;
+    const HfApi* hf = HF_API(mod);
+    if (done) return;
+    uintptr_t game = hf->module_base("game.dll", NULL);
+    int left = 0;
+    for (int i = 0; i < g_item_count; i++)
+    {
+        const Item* it = g_items[i];
+        uint64_t from = 0, icon = 0;
+        uint32_t type = 0;
+        if (it->kind != K_CALL || it->id == 0 || it->icon == 0) continue;
+        uint8_t* row = (uint8_t*)hf->stratagem_row((uint32_t)it->id);
+        if (row == NULL) { left++; continue; }
+        if (game == 0 || it->icon > 149 || hf->read(game + VANILLA_ROWS + (uintptr_t)it->icon * 8u, &from, sizeof from) != 0 || hf->read((uintptr_t)from, &type, sizeof type) != 0 || type != it->icon
+            || hf->read((uintptr_t)from + ROW_ICON, &icon, sizeof icon) != 0 || icon == 0) hf->log(mod, "%s: keeps its base's icon", it->key);
+        else memcpy(row + ROW_ICON, &icon, sizeof icon);
+    }
+    waited += 1.0f / 60.0f;
+    done = left == 0 || waited > 600.0f;
 }
 
 static int g_rows, g_entities; /* what is loaded */

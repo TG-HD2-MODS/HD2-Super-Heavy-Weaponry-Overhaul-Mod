@@ -64,6 +64,11 @@ static uint64_t Register(HfMod* m, const HfEntityDef* d) { Name(d->name); CHECK(
 static uint32_t AddWeapon(HfMod* m, const HfWeapon* w) { CHECK(w->base != 0 && w->name[0] && w->unit != NULL); entities[n_part].id = Hash(w->unit); Name(w->unit); n_part++; return 0x80000000u + n_gun++; }
 static uint64_t WeaponEntity(uint32_t w) { static uint64_t of[32]; uint32_t i = w - 0x80000000u; if (of[i] == 0) of[i] = entities[n_part - 1].id; return of[i]; }
 static int fields;
+static int SetTag(HfMod* m, uint64_t e, uint64_t tag, int present) { CHECK(e != 0 && tag == HF_TAG_NO_KILL_CREDIT && !present); fields++; return 0; }
+/* the game's own stratagems, and ours once they are loaded */
+static uint8_t game_rows[150][400], our_rows[64][400], *game_dll; static int calls_loaded;
+static uintptr_t Base(const char* n, size_t* size) { return (uintptr_t)game_dll; }
+static uintptr_t CallRow(uint32_t t) { return calls_loaded ? (uintptr_t)our_rows[t - 150] : 0; }
 static int SetField(HfMod* m, uint64_t e, const HfField* f, const HfValue* v) { CHECK(e != 0 && f->size > 0 && v->type == f->type); fields++; return 0; }
 static int CopyField(HfMod* m, uint64_t e, uint64_t from, const HfField* f) { CHECK(e != 0 && from != 0); fields++; return 0; }
 /* one record for each entity and component, all of its values as floats of 10, or 10 whole ones */
@@ -232,11 +237,13 @@ int main(int argc, char** argv)
     me.peer = 77; others = ROOM; game_beam.length = 200; game_beam.radius = 0.05f; game_beam.damage = 1;
     for (int i = 0; i < 128; i++) for (int k = 0; k < 64; k++) { ((float*)hurts[i])[k] = 10; ((float*)blasts[i])[k] = 10; ((float*)shots[i])[k] = 10; }
 
+    game_dll = malloc(0x37CB600 + 150 * 8);
+    for (uint32_t i = 0; i < 150; i++) { void* row = game_rows[i]; memcpy(row, &i, 4); uint64_t icon = 9000 + i; memcpy(game_rows[i] + 0xB0, &icon, 8); memcpy(game_dll + 0x37CB600 + i * 8, &row, 8); }
     mod_object.hf = &api;
     api = (HfApi){.version = 23, .size = sizeof api};
     api.log = Log; api.last_log = LastLog; api.on = On; api.subscribe = Subscribe; api.on_game_thread = OnThread; api.game_state = GameState; api.session = Session; api.resource_hash = Hash; api.mods = Mods;
     api.add_damage = AddDamage; api.add_explosion = AddBlast; api.add_projectile = AddShot; api.add_beam = AddBeam; api.add_behaviour = AddPlan; api.add_booster = AddBooster; api.add_stratagem_category = AddHeading;
-    api.add_stratagem = AddCall; api.register_entity = Register; api.add_weapon = AddWeapon; api.weapon_entity = WeaponEntity; api.set_field = SetField; api.copy_field = CopyField; api.record = Record;
+    api.add_stratagem = AddCall; api.register_entity = Register; api.add_weapon = AddWeapon; api.weapon_entity = WeaponEntity; api.set_field = SetField; api.copy_field = CopyField; api.set_tag = SetTag; api.module_base = Base; api.stratagem_row = CallRow; api.record = Record;
     api.damage_row = HurtRow; api.explosion_row = BlastRow; api.projectile_row = ShotRow; api.beam_row = BeamRow; api.read = Read; api.load_package = Load; api.is_authority = Authority; api.function = Function; api.global = Global;
     api.hook_function = Hook; api.spawn_explosion = Boom; api.spawn_projectile = Fall; api.apply_status = Status; api.find_entities = Find; api.send = Send; api.booster_active = BoosterActive; api.get_live = GetLive; api.set_live = SetLive;
     api.add_screen = AddScreen; api.screen_show = ScreenShow;
@@ -266,6 +273,9 @@ int main(int argc, char** argv)
         double once = e->field.type == HF_TYPE_F32 ? *v : *(int32_t*)v; entities_ready(MOD, HF_EVENT_ENTITIES_READY, NULL);
         CHECK((e->field.type == HF_TYPE_F32 ? *v : *(int32_t*)v) == once && e->written);
     }
+
+    Run(1); calls_loaded = 1; Run(0.1f);
+    CHECK(*(uint64_t*)(our_rows[Get("spinal_call")->id - 150] + 0xB0) == 9000 + HF_STRATAGEM_ORBITAL_LASER && *(uint64_t*)(our_rows[Get("tank_cannon_call")->id - 150] + 0xB0) == 0);
 
     /* the jump mech: its arms find it, 1 and 2 swap them, Space jumps, and only for who sits in it */
     Mission();

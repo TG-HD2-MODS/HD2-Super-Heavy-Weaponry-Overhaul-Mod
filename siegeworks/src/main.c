@@ -13,6 +13,7 @@ static void Clear(HfMod* mod, int world_gone)
 static void Tick(HfMod* mod, float dt, void* user)
 {
     (void)user;
+    ContentIcons(mod);
     if (HF_API(mod)->game_state(mod) == HF_STATE_MISSION)
     {
         TracksTick(mod, dt);
