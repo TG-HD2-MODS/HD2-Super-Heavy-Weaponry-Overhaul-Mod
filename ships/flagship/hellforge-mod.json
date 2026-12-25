@@ -2,7 +2,7 @@
   "format": 1,
   "id": "tg.flagship",
   "name": "Flagship",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "A flagship for the Shipyard mod: a far bigger ship to walk around in, places for eight hellpods, a hangar with aircraft, and three heavy orbital strikes.",
   "gameplay": true
 }

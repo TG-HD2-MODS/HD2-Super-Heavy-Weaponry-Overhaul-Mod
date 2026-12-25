@@ -16,7 +16,7 @@ The ship has had its first run in the game. The gear has not run yet.
 
 ## The ship: next test, about ten minutes
 
-With Shipyard Build 5, Flagship Build 9 and Buzzard Port switched on.
+With Shipyard Build 6, Flagship Build 10 and Buzzard Port switched on.
 
 1. Open the galactic map from the Flagship, look around, pick a planet, close it. Do the ship's own rooms stay around the map, is anything of the old bridge left in view, and are you back where you stood? Once more on the Drill Hall. The log says `map: open` with how many units of the old ship went out of sight, and `map: closed`.
 2. Walk to the hangar. Are the Pelican, Eagle One and the Buzzard there, the right way up, on the floor and inside their 29 by 29 m places? The log names each one.
@@ -24,7 +24,8 @@ With Shipyard Build 5, Flagship Build 9 and Buzzard Port switched on.
 4. On that mission, call the three orbital strikes: look, damage, spread.
 5. Look through the glass strips in the floor of the hellpod bay and the bridge. Can you see through them, and is a planet visible under the rooms? If they look solid, the tiles go back in.
 6. Is the Flagship still owned after the game has been closed and started again?
-7. Later: switch hellpods to moved aboard and launch once more. The launch scene is the part most likely to look wrong.
+7. Walk through all 16 finished rooms. Are the screens lit, the glass see-through and the holograms there? Is anything in the way that you cannot see, or can you walk through something you do see? Does the frame rate hold, the hangar and the gun decks above all? The rooms are 2.6 million triangles and about 372 MB on the graphics card. The log counts the glows that came up, 16 of 16.
+8. Later: switch hellpods to moved aboard and launch once more. The launch scene is the part most likely to look wrong.
 
 Once a session the log also lists every kind of unit in the ship's world (the `survey:` lines). That list shows which one is the Super Destroyer's hull.
 
