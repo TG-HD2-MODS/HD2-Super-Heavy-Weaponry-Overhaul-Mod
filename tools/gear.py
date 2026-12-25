@@ -2,7 +2,7 @@
 """Checks gear mods for Siegeworks before they are built. Usage: gear.py <HellForge> <gear folder>...
 
 siegeworks itself checks the words of a gear.txt; this checks what only HellForge's own lists can tell: that nothing copies
-a premium item, that every arm fits its mount, that what a round or blast sounds and looks like is loaded, that every new
+a premium item, that every arm fits its mount and every seat an empty one, that what a round or blast sounds and looks like is loaded, that every new
 gun has its model in hellforge-data.json, that the mod brings a package of its own, and that no two call-in codes get in each other's way."""
 import json, re, shlex, sys
 from pathlib import Path
@@ -10,6 +10,12 @@ from pathlib import Path
 KINDS = {"hurt": "DAMAGE", "blast": "EXPLOSION", "round": "PROJECTILE", "beam": "WEAPON_BEAM", "flight_plan": "BEHAVIOUR",
          "part": "ENTITY", "gun": "ITEM", "call": "STRATAGEM", "booster": "BOOSTER", "strike": None}
 DROPS_MOST = 8
+# The mounts the game leaves empty, for seats, from the entity data of game build 25480438.
+EMPTY = {0x16474112801385B6: {2, 3, 4},                                            # Bastion. The Maelstrom has none
+         0xCC21C7FFD3EBEFB9: {1, 2, 3, 4}, 0xE9CD1D0D118886AF: {1, 2, 3, 4},      # FRV, and the one of Super Earth's cities
+         0x79E4B3D2DA5E45E3: {2, 3, 4}, 0xC2D449ECF7FACAB1: {2, 3, 4},            # Patriot, Emancipator
+         0x75BE82ED8592A6B3: {1, 2, 3, 4}, 0xEF3A4136B21592CB: {1, 2, 3, 4}}      # Pelicans
+MANNED = {0x0E977C49DB7604F9, 0xA970CBA66FBEAA11}  # guns with a seat of their own: the Heavy Machine Gun emplacement, called down and found on maps
 
 
 def murmur(text):
@@ -108,7 +114,7 @@ def check(game, gear):
         used |= {w[1:] for words in item["lines"] for w in words[1:] if w.startswith("@")}
         uses = [("PROJECTILE", w[1]) for w in item["lines"] if w[0] in ("fires", "looks")] + [("PROJECTILE", w[2]) for w in item["lines"] if w[0] == "swap"]
         uses += [("EXPLOSION", w[1]) for w in item["lines"] if w[0] in ("hits", "ends")] + [("EXPLOSION", w[8]) for w in item["lines"] if w[0] == "stage" and w[7] == "blast"]
-        uses += [("ENTITY", w) for words in item["lines"] if words[0] == "drops" for w in words[1:] if w != "-"] + [("ENTITY", w[2]) for w in item["lines"] if w[0] in ("mount", "take")]
+        uses += [("ENTITY", w) for words in item["lines"] if words[0] == "drops" for w in words[1:] if w != "-"] + [("ENTITY", w[2]) for w in item["lines"] if w[0] in ("mount", "seat", "take")]
         uses += [("ITEM", w[1]) for w in item["lines"] if w[0] in ("needs", "sounds")] + [(KINDS[kind], item["base"])] * (base is not None)
         for what, word in uses:
             v = value(word, what)
@@ -130,6 +136,11 @@ def check(game, gear):
             if copy is None or copy != entity or not archives:
                 refuse(item, "its model is not in hellforge-data.json, or is another gun's")
         for words in item["lines"]:
+            if words[0] == "seat":
+                if int(words[1]) not in EMPTY.get(base, ()):
+                    refuse(item, f"slot {words[1]} is not one the game leaves empty, so it cannot take a seat")
+                if value(keys[words[2][1:]]["base"], "ENTITY") not in MANNED:
+                    refuse(item, f"{words[2]} has no seat of its own")
             if words[0] != "mount":
                 continue
             arm = keys[words[2][1:]] if words[2].startswith("@") else None

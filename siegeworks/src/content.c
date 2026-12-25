@@ -54,7 +54,7 @@ static void AddPart(const HfApi* hf, HfMod* mod, Item* it)
     it->def = (HfEntityDef){.size = sizeof it->def, .name = it->name, .base = it->base.value, .own_all = 1, .mount = it->mounts_n > 0 ? it->mount_defs : NULL, .behaviour_id = (uint32_t)RefId(it->flies), .model_from = RefId(it->model),
                             .title = Said(it->title), .designation = Said(it->named), .description = Said(it->about)};
     it->id = it->entity = hf->register_entity(mod, &it->def);
-    if (it->id != 0) { Change(hf, mod, it); Untag(hf, mod, it); }
+    if (it->id != 0) { Change(hf, mod, it); Untag(hf, mod, it); SeatsAdd(hf, mod, it); }
 }
 
 static void AddGun(const HfApi* hf, HfMod* mod, Item* it)

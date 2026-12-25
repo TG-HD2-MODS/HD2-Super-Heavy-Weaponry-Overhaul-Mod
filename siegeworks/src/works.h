@@ -1,6 +1,6 @@
 /* Siegeworks: heavy gear from text files. Every mod with a gear.txt gets its weapons, vehicles, stratagems and strikes added
  * through HellForge, and what HellForge has no call for (arms that swap rounds, jump jets, bracing, timed strikes, bombs that
- * stick, solid walls, worn armor) runs here. MAKING-GEAR.md explains the file. */
+ * stick, solid walls, worn armor, extra seats) runs here. MAKING-GEAR.md explains the file. */
 #ifndef WORKS_H
 #define WORKS_H
 #include <math.h>
@@ -11,7 +11,7 @@
 #include "hellforge_mod.h"
 #include "hellforge_content.h"
 
-#define WORKS_BUILD 1
+#define WORKS_BUILD 2
 #define MAX_ITEMS 320
 #define MAX_EDITS 28
 #define MAX_MOUNTS 6
@@ -41,7 +41,8 @@ typedef struct Stage { float at, a, b, every; int count; Shape shape; What what;
 typedef struct Swap { char name[32]; Ref round; float every; int cost; } Swap; /* every: seconds between shots, cost: rounds a shot */
 typedef struct Look { char unit[96], node[32]; float at[3], yaw, scale; } Look;
 typedef struct Solid { float at[3], half[3], yaw; } Solid;
-typedef struct Mounted { uint32_t slot; Ref ref; } Mounted;
+/* seat: a manned gun on a slot the game leaves empty, at a place of the vehicle's node (metres; turn: degrees, 0 faces its front). */
+typedef struct Mounted { uint32_t slot; Ref ref; int seat; char node[32]; float at[3], turn; } Mounted;
 
 typedef struct Item
 {
@@ -65,6 +66,7 @@ typedef struct Item
     uint64_t untag;                     /* tags of its base a part loses */
     Edit edits[MAX_EDITS]; int edits_n;
     Mounted mounts[MAX_MOUNTS]; int mounts_n;
+    int crewed;                         /* a part of a vehicle with seats of ours */
     /* what runs here */
     Swap swaps[MAX_SWAPS]; int swaps_n; int swap_key; float swap_time;
     float jump[4];                      /* up and forward speed (m/s), seconds of fuel, seconds to fill it */
@@ -130,6 +132,7 @@ typedef struct Track
     int picked; float changing;     /* arms.c */
     float since_shot, brace; volatile int shots, lost; int rounds; /* rounds: in the magazine at the last update, -1 not known */
     uint32_t carrier;
+    int seated, seat_tries; float seat_clock; /* seats.c. seated: 1 it is where it belongs, -1 given up */
     float fuel; int flying, held_key;  /* moves.c */
     uint32_t units[MAX_LOOKS + MAX_SOLIDS]; int units_n, looks_up, dressed, walled; float hide_clock, still, last[3]; /* wears.c. dressed: 1 yes, -1 it stays as it is */
     float feed_clock; int fed;
@@ -152,6 +155,11 @@ void WearsOff(HfMod* mod, Track* t, int world_gone);
 void GuardTick(HfMod* mod, float dt);
 void GuardDamage(HfMod* mod, HfDamagePreEvent* e);
 void GuardClear(HfMod* mod);
+
+/* seats.c: guns with a seat of their own on a vehicle */
+void SeatsAdd(const HfApi* hf, HfMod* mod, const Item* vehicle);
+void SeatsTick(HfMod* mod, float dt);
+int SeatsSameVehicle(uint32_t target, uint32_t network); /* both are parts of one vehicle with seats of ours */
 
 /* strikes.c */
 int StrikesUsed(HfMod* mod, const HfStratagemEvent* e);

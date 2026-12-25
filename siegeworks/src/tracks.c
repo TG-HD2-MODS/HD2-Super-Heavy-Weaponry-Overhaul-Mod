@@ -13,7 +13,7 @@ Track* TrackOf(uint32_t entity)
 /* Whether anything of it runs here. The rest is the game's own business once HellForge has added it. */
 static int Special(const Item* it)
 {
-    return it->swaps_n > 0 || it->jump[0] > 0.0f || it->brace > 0.0f || it->clip >= 0 || it->spare >= 0 || it->looks_n > 0 || it->bare || it->solids_n > 0 || it->feeds_n > 0 || it->mounts_n > 0;
+    return it->swaps_n > 0 || it->jump[0] > 0.0f || it->brace > 0.0f || it->clip >= 0 || it->spare >= 0 || it->looks_n > 0 || it->bare || it->solids_n > 0 || it->feeds_n > 0 || it->mounts_n > 0 || it->crewed;
 }
 
 void TracksSpawned(HfMod* mod, const HfSpawnEvent* e)
@@ -54,7 +54,7 @@ void TracksTick(HfMod* mod, float dt)
         }
         t->mine = hf->is_authority(mod, t->entity) != 0;
         if (t->carrier != 0 && TrackOf(t->carrier) == NULL) t->carrier = 0;
-        for (int k = 0; k < MAX_TRACKS && t->carrier == 0 && (t->item->swaps_n > 0 || t->item->brace > 0.0f); k++)
+        for (int k = 0; k < MAX_TRACKS && t->carrier == 0 && (t->item->swaps_n > 0 || t->item->brace > 0.0f || t->item->crewed); k++)
         {
             const Track* v = &g_tracks[k];
             if (v->entity == 0 || v->item->mounts_n == 0 || !Carries(mod, v->entity, t->entity)) continue;

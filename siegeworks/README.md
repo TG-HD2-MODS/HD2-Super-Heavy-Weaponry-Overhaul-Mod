@@ -1,8 +1,8 @@
 # Siegeworks
 
-Pre-Release Build 1
+Pre-Release Build 2
 
-Runs heavy gear for Helldivers 2 that is written in plain text files. HellForge can add weapons, vehicles and stratagems. Siegeworks adds what it has no call for: arms that swap weapons, jump jets, legs that brace for a shot, bombs that stick, strikes on a timer, solid walls and worn plates.
+Runs heavy gear for Helldivers 2 that is written in plain text files. HellForge can add weapons, vehicles and stratagems. Siegeworks adds what it has no call for: arms that swap weapons, jump jets, legs that brace for a shot, bombs that stick, strikes on a timer, solid walls, worn plates and extra seats on vehicles.
 
 **For HellForge 0.6.0-nightly.20261221.** Nothing here has run in the game yet.
 
@@ -33,9 +33,8 @@ Everyone needs the same mods. Strikes run on the host's machine. Which weapon an
 
 ## Known limits
 
-- **EXOLab and our mechs don't fit together.** The game has room for six more kinds of mech across all mods. EXOLab uses all six, and Super Heavy Gear uses four.
-- HellForge can't add armor, so heavy plates are worn as a backpack.
-- Seats can't be added to a vehicle.
+- An extra seat is always a manned gun on an empty mount. The Bastion, the FRV and the Pelican have empty mounts, the Maelstrom has none.
+- The game has room for six more kinds of mech across all mods.
 - An arm that swaps weapons keeps the sound and muzzle flash of the gun it is made from.
 
 ## Adding gear

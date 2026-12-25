@@ -19,7 +19,7 @@ Nothing in this repo has run in the game yet. The first test uses Shipyard and t
 
 ## The gear, first test
 
-Separate from the ship. Siegeworks and Super Heavy Gear only, without EXOLab.
+Separate from the ship. Siegeworks and Super Heavy Gear only.
 
 1. Start the game, go to the ship and stop there. The log of Siegeworks should say how many things were added, with no `NOT` and no `REFUSED`. This one step tells the most: whatever HellForge refuses is named with its reason.
 2. Is the heading SUPER HEAVY on the stratagem screen, and are the guns and grenades in the armory?
@@ -27,6 +27,11 @@ Separate from the ship. Siegeworks and Super Heavy Gear only, without EXOLab.
 4. The Bulwark mech: does key 1 change the shell, does each round leave with the right blast, do the legs stop?
 5. The Grasshopper mech: does Space lift it, how high, does it land on its feet, do 1 and 2 swap?
 6. The Phalanx and the dropship. Then the shield wall: does it stop you, an enemy, a bullet?
+7. The Land Fortress, best with a friend at the wheel:
+   - Do three guns stand on the roof, one facing left, one right, one back? The log says `seat ready` for each, and how far off it was.
+   - Can you reach the prompt of each gun from the roof or the ground, get in, aim and fire, and get out again?
+   - Drive with someone on a gun. Do gun and gunner come along, and does the tank still move and steer as it should?
+   - Does firing past the hull hurt the tank? What happens to the guns and the gunner when the tank blows up?
 
 HellForge refuses all new stratagems together if one of them copies something players cannot pick. If the whole heading is missing, the log names the reason, and `off.txt` leaves that one out.
 

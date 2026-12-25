@@ -1,12 +1,10 @@
 # Super Heavy Gear
 
-Pre-Release Build 1
+Pre-Release Build 2
 
 Mechs, tanks, support weapons, emplacements, guns, grenades and strikes that hit harder than normal gear, and pay for it by being slow, heavy or short on ammo.
 
 **Requires [Siegeworks](../../siegeworks/README.md).** For HellForge 0.6.0-nightly.20261221. Nothing here has run in the game yet, and the numbers are a first guess.
-
-For now everything wears the look of the gear it is made from. The models in [the pictures](../../docs/pictures/gear) are not in yet.
 
 ## Stratagems
 
@@ -23,7 +21,7 @@ They stand under their own heading, SUPER HEAVY.
 | **Phalanx Siege Tank** | ← → ↓ ↓ ↑ ↑ | 12:00 | 1 | Both cannons fire at once. The racks at its back hand ammo to anyone standing within 7 m, twelve times. It steers slowly. |
 | **Bastion Magna** | ← → ↓ ↑ ↓ ← | 15:00 | 1 | A 203mm gun and thicker armor on a Bastion. It loads and steers at half the speed, and there is one for each mission. |
 | **Hailstorm Rocket Tank** | ← → ↑ ← ↑ → | 12:00 | 1 | Rockets in an arc, 24 to a load, for what stands behind cover. The rockets do not arm within 15 m, and the armor is thin. |
-| **Land Fortress** | ← → ↓ → ↓ → | 20:00 | 1 | The heaviest thing on tracks: twin cannons, a bridge gun, a battery on each side and ammo for the squad. It barely turns, and there is one for each mission. |
+| **Land Fortress** | ← → ↓ → ↓ → | 20:00 | 1 | The heaviest thing on tracks, with places for seven: the tank's four and three manned guns on its roof. It hands out ammo, barely turns, and there is one for each mission. |
 | **Shoulder Tank Cannon** | ← ← → ↑ ↓ ↓ | 8:00 | any | A Recoilless Rifle that fires the Bastion's shell. Three shells, and half again the time to load. |
 | **Gatling Autocannon** | ← ← → ↓ ↑ → | 8:00 | any | Autocannon rounds at 380 a minute. You stand still while it fires, it holds 90, and you carry two spare belts at most. |
 | **Heavy Laser** | ← ← → ← ↑ ↓ | 8:00 | any | Nearly twice the damage of a Laser Cannon. It overheats twice as fast and has only two heat sinks. |
@@ -58,8 +56,8 @@ They stand under their own heading, SUPER HEAVY.
 
 ## Known limits
 
-- Does not work together with EXOLab: the game has too little room for the mechs of both.
-- The Land Fortress has the seats of the Maelstrom it is made from. HellForge can't add seats.
+- Everything wears the look of the gear it is made from. The models in [the pictures](../../docs/pictures/gear) are not in yet.
+- The three roof guns of the Land Fortress can't be reloaded.
 - Everything is made from free gear, so nobody needs a warbond for it.
 
 ## Credits
