@@ -9,10 +9,14 @@ price super-samples 60 siege_shell
 # On sale without being needed for the ship.
 sell forge-credits 300 fire_curtain
 
-# In the hangar: unit, package, the mod it comes from (- for the game), x y z, yaw, scale.
+# In the hangar: unit, package (- when the game has it loaded aboard), the mod it comes from (- for the game), x y z, yaw, scale.
+# The Pelican.
 prop 0xEF3A4136B21592CB 0x131FE264B7380717 - 23 -181 -4 180 1
 prop tg/buzzard_port/bomber tg/buzzard_port/assets tg.buzzard-port -23 -239 -4 180 1
-# Eagle One goes to -23 -181 -4, yaw 180, once the name of its model is known. 23 -239 -4 is free.
+# Eagle One: with its wings folded, or else as it flies, or else out of the Eagle Airstrike's package. The first that is there stays.
+prop 0xDEC89A1588C9D726 - - -23 -181 -4 180 1
+prop 0x4E401CC877093220 - - -23 -181 -4 180 1
+prop 0x2EA01CB1676ACA29 0x1E33CC1600FF38F3 - -23 -181 -4 180 1
 
 # blast: explosion copied, damage copied, damage x, full damage radius, outer radius, shockwave radius
 # barrage: salvos, shells in each, seconds between shells, seconds between salvos

@@ -1,21 +1,30 @@
 # Tests to do in the game
 
-Nothing in this repo has run in the game yet. The first test uses Shipyard and the free Drill Hall only. Leave the Flagship until that works, because what it costs can't be refunded.
+The ship has had its first run in the game. The gear has not run yet.
 
-## First test, about ten minutes, in this order
+## The ship: what has been seen in the game
 
-1. Open Ship Management. Is there a SHIPS tab right of the game's three tabs, in line with them, and does it cover anything? Does it click without the game's own menu reacting? Drag it with the right mouse button to a better place and note the numbers `tab_x` and `tab_y` from Shipyard's settings file, so they become the default.
-2. Click it. Does the ship menu open over the terminal, with a free mouse, previews on hover, and does Esc close only the menu? Compare it with the Change Ship Name screen: sizes, letters, colours, how blurred the background is. If the tab fails, F4 opens the same menu.
-3. Shipyard and Drill Hall only: pick Drill Hall, close the terminal. Does the hall appear, are the floor and walls solid, is it lit?
-4. Walk to the war table and the armory. Do they open? Then switch TERMINALS AND CREW to left below in the OPTIONS tab and try the places.
-5. Stand on a hellpod's place, go down, launch a mission, come back. Are you brought aboard again?
-6. Switch hellpods to moved aboard, and launch once more. The launch scene is the part most likely to look wrong.
-7. Pick Super Destroyer. Is everything back where it was?
-8. Flagship: does the menu show the right balances, does holding PURCHASE take 200 medals and 60 super samples once each, is it still owned after a restart, does it load, are the aircraft the right way up and on the floor?
-9. The three orbital strikes on any mission: look, damage, spread.
-10. The Flagship's modelled rooms (restyled in Pre-Release Build 8): load time, frame rate, and the glowing and see-through materials (lamps, screens, windows, trophy glass, hangar force field), which use the same plain material as the walls and will probably look flat.
-11. The glass strips in the floor of the hellpod bay and the bridge: can you see through them or do they look solid, and is a planet visible under the rooms? If they look solid, the tiles go back in.
-12. Hangar parking: does each aircraft fit its 29 by 29 m place, 20 m high, nose to the stern? The sizes are guesses.
+**2026-12-25, Shipyard Build 3, Drill Hall Build 3, Flagship Build 8.** The player's words: "all 3 work really well". The logs of that run show:
+
+- The SHIPS tab opened over Ship Management and opened the ship menu. F4 opened it too.
+- Drill Hall: its room, 10 solid boxes and 9 lamps up in 0.1 seconds, and all nine stations moved aboard. Three menus opened there, the armory's among them.
+- Flagship: 16 rooms, 372 solid boxes and 240 lamps up in 0.6 seconds, flown twice, once straight from the Drill Hall.
+- Going back put all nine stations back and took all 628 units away. No errors and no crash.
+- The Pelican was missing: HellForge would not load the package its model is in. Shipyard Build 4 asks the game for it instead.
+- The Buzzard was missing because the Buzzard Port mod was not switched on.
+
+## The ship: next test, about ten minutes
+
+With Shipyard Build 4, Flagship Build 9 and Buzzard Port switched on.
+
+1. Walk to the hangar. Are the Pelican, Eagle One and the Buzzard there, the right way up, on the floor and inside their 29 by 29 m places? The log names each one.
+2. Stand on a hellpod's place, go down, launch a mission, come back. Are you brought aboard again?
+3. On that mission, call the three orbital strikes: look, damage, spread.
+4. Look through the glass strips in the floor of the hellpod bay and the bridge. Can you see through them, and is a planet visible under the rooms? If they look solid, the tiles go back in.
+5. Is the Flagship still owned after the game has been closed and started again?
+6. Later: switch hellpods to moved aboard and launch once more. The launch scene is the part most likely to look wrong.
+
+Once a session the log also lists every kind of unit in the ship's world (the `survey:` lines). That list shows which one is the Super Destroyer's hull.
 
 ## The gear, first test
 
@@ -39,15 +48,14 @@ If the game closes at the start, leave pieces out with `off.txt` (see the Siegew
 
 ## Checks to make from the logs of that test
 
+- The survey lines: which of the game's hulls is there, and where (names under "Needs the game's files").
 - The purchase ids in the profile are 1401366435 (the 200 medals) and 1516339137 (the 60 super samples).
 - A profile with everything unlocked owns the ship.
-- The game's own `shiplight` unit is loaded and can be used as a lamp.
 - The strikes' codes don't clash with a stratagem of the game (chosen from memory).
 
 ## Needs the game's files
 
-- **The ship from outside.** Find which unit is the Super Destroyer in orbit, then see if it can be swapped. The `outside` word in ship.txt is read but does nothing yet. The hull model is ready: `art/flagship/models/flagship-outside.glb`, about 3,700 m long, so its scale has to be tried too.
-- **Eagle One in the hangar.** Its place is kept free. Its model's id has to be looked up in the game's files.
+- **The ship from outside.** The hull model is finished. The unit it has to take the place of is most likely one of these: `content/env_ship/hangar/se_destroyer_shiphub` (E16FE7E3D573D361), `content/objectives/obj_common/ship_hub/ship_destroyer` (A59A0883898E8B0B) or `content/env_space/ships/se_destroyer/se_destroyer` (EC7B25612DC06DD3). The survey tells which. The `outside` word in ship.txt is read but does nothing yet.
 - Reading the game's ship level (the hall test's other route), only if the rooms by code don't hold up.
 
 ## Needs a second player

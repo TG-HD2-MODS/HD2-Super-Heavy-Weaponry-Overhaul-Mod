@@ -15,8 +15,8 @@ One overhaul with a wide variety of heavy gear, and a flagship that is to a Supe
 
 | Part | Done | Not yet |
 |---|---|---|
-| Ship menu (Shipyard) | Menu, buying, swapping, checks outside the game | Any run in the game |
-| Flagship inside | 16 rooms, 8 hellpod places, 4 working stations, hangar | Any run in the game; Eagle One; a use for the newer rooms |
+| Ship menu (Shipyard) | Works in the game: menu, swapping, stations, the way back | A mission from the ship and back |
+| Flagship inside | Works in the game: 16 rooms, 8 hellpod places, 4 working stations, hangar | The aircraft seen in the hangar; a use for the newer rooms |
 | Flagship outside | Finished hull model | Showing it in orbit |
 | Flagship strikes | Broadside, Siege Shell and Fire Curtain are written | Any run in the game; two more strikes |
 | Gear framework (Siegeworks) | Written, with checks outside the game | Any run in the game |
@@ -28,12 +28,13 @@ The order is a proposal. Steps 1 and 2 don't depend on each other and run side b
 
 ### 1. Prove the ship swap in the game ▶
 
-- ✓ Shipyard Build 3, Drill Hall Build 3 and Flagship Build 8
-- ○ Fly the free Drill Hall: menu, solid floor, war table, launch, return, going back ([the test](in-game-tests.md))
-- ○ Fix what that shows
-- ○ The same with the Flagship, then its three strikes
+- ✓ Shipyard Build 3, Drill Hall Build 3 and Flagship Build 8, all three seen working in the game on 2026-12-25
+- ✓ Shipyard Build 4 and Flagship Build 9: the Pelican's model asked of the game, Eagle One, the newest hull on the preview and the shop card
+- ✓ Fly both ships: menu, solid floor, stations, going back
+- ○ The three aircraft in the hangar ([the test](in-game-tests.md))
+- ○ A mission from the Flagship and back, with its three strikes
 
-**Done when** a mission can be launched from the Flagship and brings you back aboard. Everything else about the ship builds on this. If rooms added by code don't hold up, the other way is to edit the ship's level.
+**Done when** a mission can be launched from the Flagship and brings you back aboard. Everything else about the ship builds on this. Rooms added by code hold up, so the ship's level doesn't have to be edited.
 
 ### 2. Finished gear models ▶
 
@@ -62,7 +63,7 @@ All of the gear, with the look of what it is based on, so it doesn't wait for st
 ### 4. Finish the flagship ○
 
 - ○ Find the ship seen in orbit and swap in the flagship's hull
-- ○ Eagle One in the hangar
+- ✓ Eagle One in the hangar, not seen in the game yet
 - ✓ The Spinal Lance and Final Protocol strikes (in Super Heavy Gear, so any ship can call them)
 - ○ Set the price and the name
 - ○ Give the newer rooms something to do
