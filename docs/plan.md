@@ -9,6 +9,7 @@ One overhaul with a wide variety of heavy gear, and a flagship that is to a Supe
 - **Strong with drawbacks.** Everything hits harder than normal gear, and is slow, heavy or short on ammo. The normal gear is untouched.
 - **All 33 pieces of gear stay in.** What HellForge can't do, our own framework does or works around. No new enemies.
 - **It looks like Super Earth made it.** See [the look](style.md).
+- **The new ship replaces the Super Destroyer completely.** The end goal is that nothing of the old ship is left: not under the new one, not on the map, not from outside.
 - **More ships later.** The ship menu takes new ships as add-ons, without new code.
 
 ## Where it stands
@@ -17,7 +18,7 @@ One overhaul with a wide variety of heavy gear, and a flagship that is to a Supe
 |---|---|---|
 | Ship menu (Shipyard) | Works in the game: menu, swapping, stations, the way back | A mission from the ship and back |
 | Flagship inside | Works in the game: 16 rooms, 8 hellpod places, 4 working stations, hangar | The aircraft seen in the hangar; a use for the newer rooms |
-| Flagship outside | Finished hull model | Showing it in orbit |
+| Flagship outside | Finished hull model | Showing it in orbit, with the Super Destroyer gone |
 | Flagship strikes | Broadside, Siege Shell and Fire Curtain are written | Any run in the game; two more strikes |
 | Gear framework (Siegeworks) | Written, with checks outside the game | Any run in the game |
 | Heavy gear | 33 models in the game's style; all of it is written as gear | Any run in the game; the models in the game |
@@ -30,6 +31,7 @@ The order is a proposal. Steps 1 and 2 don't depend on each other and run side b
 
 - ✓ Shipyard Build 3, Drill Hall Build 3 and Flagship Build 8, all three seen working in the game on 2026-12-25
 - ✓ Shipyard Build 4 and Flagship Build 9: the Pelican's model asked of the game, Eagle One, the newest hull on the preview and the shop card
+- ▶ Shipyard Build 5: the galactic map opened from a new ship no longer goes to the old bridge. Written and checked outside the game, not seen in it yet
 - ✓ Fly both ships: menu, solid floor, stations, going back
 - ○ The three aircraft in the hangar ([the test](in-game-tests.md))
 - ○ A mission from the Flagship and back, with its three strikes
@@ -68,6 +70,17 @@ All of the gear, with the look of what it is based on, so it doesn't wait for st
 - ○ Set the price and the name
 - ○ Give the newer rooms something to do
 - ○ Two-player test: the host's ship, moved stations, late joiners
+
+### The end goal: replace the Super Destroyer completely ○
+
+Today a new ship stands 480 m above the old one, which is still there. The way to be rid of it, to be proven one piece at a time:
+
+- ▶ Take what is seen of the old ship out of sight. Shipyard Build 5 does it while the galactic map is open, which is the first proof
+- ○ Put the new ship where the old one is, war table on war table, so the galactic map, the launch and every other scene with a fixed camera fit without a workaround
+- ○ Get rid of what stops the player on the old ship. It may not follow when the ship is moved
+- ○ The new hull in orbit in place of the old one (step 4)
+- ○ The game's own hellpods and launch scene in the new bay
+- ○ A way back to the Super Destroyer in the ship menu without loading the ship again
 
 ### 5. The hard gear, after the first test ○
 

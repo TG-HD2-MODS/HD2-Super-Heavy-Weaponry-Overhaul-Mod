@@ -11,18 +11,20 @@ The ship has had its first run in the game. The gear has not run yet.
 - Flagship: 16 rooms, 372 solid boxes and 240 lamps up in 0.6 seconds, flown twice, once straight from the Drill Hall.
 - Going back put all nine stations back and took all 628 units away. No errors and no crash.
 - The Pelican was missing: HellForge would not load the package its model is in. Shipyard Build 4 asks the game for it instead.
+- The galactic map, opened from a new ship, took the camera down to the map on the old bridge. Shipyard Build 5 brings the new ship down around the map while it is open and takes the old one out of sight.
 - The Buzzard was missing because the Buzzard Port mod was not switched on.
 
 ## The ship: next test, about ten minutes
 
-With Shipyard Build 4, Flagship Build 9 and Buzzard Port switched on.
+With Shipyard Build 5, Flagship Build 9 and Buzzard Port switched on.
 
-1. Walk to the hangar. Are the Pelican, Eagle One and the Buzzard there, the right way up, on the floor and inside their 29 by 29 m places? The log names each one.
-2. Stand on a hellpod's place, go down, launch a mission, come back. Are you brought aboard again?
-3. On that mission, call the three orbital strikes: look, damage, spread.
-4. Look through the glass strips in the floor of the hellpod bay and the bridge. Can you see through them, and is a planet visible under the rooms? If they look solid, the tiles go back in.
-5. Is the Flagship still owned after the game has been closed and started again?
-6. Later: switch hellpods to moved aboard and launch once more. The launch scene is the part most likely to look wrong.
+1. Open the galactic map from the Flagship, look around, pick a planet, close it. Do the ship's own rooms stay around the map, is anything of the old bridge left in view, and are you back where you stood? Once more on the Drill Hall. The log says `map: open` with how many units of the old ship went out of sight, and `map: closed`.
+2. Walk to the hangar. Are the Pelican, Eagle One and the Buzzard there, the right way up, on the floor and inside their 29 by 29 m places? The log names each one.
+3. Stand on a hellpod's place, go down, launch a mission, come back. Are you brought aboard again?
+4. On that mission, call the three orbital strikes: look, damage, spread.
+5. Look through the glass strips in the floor of the hellpod bay and the bridge. Can you see through them, and is a planet visible under the rooms? If they look solid, the tiles go back in.
+6. Is the Flagship still owned after the game has been closed and started again?
+7. Later: switch hellpods to moved aboard and launch once more. The launch scene is the part most likely to look wrong.
 
 Once a session the log also lists every kind of unit in the ship's world (the `survey:` lines). That list shows which one is the Super Destroyer's hull.
 
