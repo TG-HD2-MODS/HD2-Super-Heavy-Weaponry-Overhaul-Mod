@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "patches": [
+    { "package": "tg/super_heavy_gear/listed", "load": "request", "resources": [
+      {"texture": "textures/listed.png", "name": "tg/super_heavy_gear/listed", "format": "bc1"}
+    ] },
+    { "archives": ["2404fa21fe49c32d"], "resources": [
+      {"type": "unit", "copy": "0x4C786785C79D44E7", "name": "tg.super-heavy-gear/belt_rifle"}
+    ] },
+    { "archives": ["695ba4a2683b4ce3"], "resources": [
+      {"type": "unit", "copy": "0x4F749E2EE26F532D", "name": "tg.super-heavy-gear/slug_cannon"}
+    ] },
+    { "archives": ["c5a05d09369d0670"], "resources": [
+      {"type": "unit", "copy": "0x46183B50961D1328", "name": "tg.super-heavy-gear/drum_shotgun"}
+    ] },
+    { "archives": ["bf2250de0b17285c"], "resources": [
+      {"type": "unit", "copy": "0x05E4E5C2DB6E44A2", "name": "tg.super-heavy-gear/hand_cannon"},
+      {"type": "unit", "copy": "0x05E4E5C2DB6E44A2", "name": "tg.super-heavy-gear/sawnoff_gl"}
+    ] },
+    { "archives": ["21e90918df69eff7"], "resources": [
+      {"type": "unit", "copy": "0x7686544F539BB9B7", "name": "tg.super-heavy-gear/bunker_buster"},
+      {"type": "unit", "copy": "0x7686544F539BB9B7", "name": "tg.super-heavy-gear/sticky_bomb"}
+    ] },
+    { "archives": ["7580e5ae368440ae"], "resources": [
+      {"type": "unit", "copy": "0x4CE9EAB785A79B7B", "name": "tg.super-heavy-gear/cluster_grenade"}
+    ] }
+  ]
+}

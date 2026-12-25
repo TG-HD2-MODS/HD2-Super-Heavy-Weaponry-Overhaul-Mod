@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "tg.siegeworks",
+  "name": "Siegeworks",
+  "version": "0.1.0",
+  "description": "Runs heavy gear written in plain text files: arms that swap weapons, jump jets, timed strikes, bombs that stick, solid walls. Each set of gear is a mod of its own.",
+  "gameplay": true,
+  "code": {
+    "dll": "siegeworks.dll",
+    "sdk": 23
+  }
+}

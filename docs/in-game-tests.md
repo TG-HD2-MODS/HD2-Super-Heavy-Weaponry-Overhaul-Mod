@@ -17,6 +17,19 @@ Nothing in this repo has run in the game yet. The first test uses Shipyard and t
 11. The glass strips in the floor of the hellpod bay and the bridge: can you see through them or do they look solid, and is a planet visible under the rooms? If they look solid, the tiles go back in.
 12. Hangar parking: does each aircraft fit its 29 by 29 m place, 20 m high, nose to the stern? The sizes are guesses.
 
+## The gear, first test
+
+Separate from the ship. Siegeworks and Super Heavy Gear only, without EXOLab.
+
+1. Start the game, go to the ship and stop there. The log of Siegeworks should say how many things were added, with no `NOT` and no `REFUSED`. This one step tells the most: whatever HellForge refuses is named with its reason.
+2. Is the heading SUPER HEAVY on the stratagem screen, and are the guns and grenades in the armory?
+3. A mission with the hand cannon, the cluster grenade, the shoulder tank cannon and the Spinal Lance. Do the magazines hold 4, do the bomblets scatter, does the line lie straight ahead of the throw?
+4. The Bulwark mech: does key 1 change the shell, does each round leave with the right blast, do the legs stop?
+5. The Grasshopper mech: does Space lift it, how high, does it land on its feet, do 1 and 2 swap?
+6. The Phalanx and the dropship. Then the shield wall: does it stop you, an enemy, a bullet?
+
+If the game closes at the start, leave pieces out with `off.txt` (see the Siegeworks README), mechs first.
+
 ## Checks to make from the logs of that test
 
 - The purchase ids in the profile are 1401366435 (the 200 medals) and 1516339137 (the 60 super samples).
