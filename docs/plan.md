@@ -50,7 +50,7 @@ The order is a proposal. Steps 1 and 2 don't depend on each other and run side b
 
 All of the gear, with the look of what it is based on, so it doesn't wait for step 2.
 
-- ✓ [Siegeworks](../siegeworks/README.md), our framework for what HellForge has no call for
+- ✓ [Siegeworks](https://github.com/TG-HD2-MODS/HD2-Siegeworks-Framework), our framework for what HellForge has no call for
 - ✓ [Super Heavy Gear](../gear/super-heavy/README.md): 22 stratagems, eight guns and grenades and a booster, under a "Super Heavy" heading
 - ✓ [Siege Burner](../gear/siege-burner/README.md), as a separate add-on
 - ○ See that all of it is added and nothing is refused ([the test](in-game-tests.md#the-gear-first-test))
@@ -178,7 +178,7 @@ HellForge lets only owners of a premium item use what is built on it, and that l
 - **Launch and return scenes** are made for the normal ship and may look wrong from the flagship.
 - **The ship from outside** may turn out not to be swappable.
 - **Size:** how much the rooms cost in loading time and frame rate is unknown.
-- **Premium warbond items** are never a base, because HellForge shows what is built on them only to their owners. `tools/gear.py` refuses them.
+- **Premium warbond items** are never a base, because HellForge shows what is built on them only to their owners. Siegeworks' `tools/gear.py` refuses them.
 
 ## How the work is kept
 

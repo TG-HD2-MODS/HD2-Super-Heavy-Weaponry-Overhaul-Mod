@@ -1,5 +1,5 @@
-# Super Heavy Gear for Siegeworks. MAKING-GEAR.md in the siegeworks folder explains the words.
-# Everything copies free gear of the game; tools/gear.py refuses a base that is sold in a warbond.
+# Super Heavy Gear for Siegeworks. MAKING-GEAR.md in the Siegeworks repo explains the words.
+# Everything copies free gear of the game; Siegeworks' tools/gear.py refuses a base that is sold in a warbond.
 heading "SUPER HEAVY" 40
 
 # What the arms, rounds and blasts below bring along: the Bastion's cannon and machine gun, the Patriot, the Emancipator, the

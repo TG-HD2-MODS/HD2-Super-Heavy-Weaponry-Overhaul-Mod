@@ -4,7 +4,7 @@ Pre-Release Build 2
 
 Mechs, tanks, support weapons, emplacements, guns, grenades and strikes that hit harder than normal gear, and pay for it by being slow, heavy or short on ammo.
 
-**Requires [Siegeworks](../../siegeworks/README.md).** For HellForge 0.6.0-nightly.20261221. Nothing here has run in the game yet, and the numbers are a first guess.
+**Requires [Siegeworks](https://github.com/TG-HD2-MODS/HD2-Siegeworks-Framework).** For HellForge 0.6.0-nightly.20261221. Nothing here has run in the game yet, and the numbers are a first guess.
 
 ## Stratagems
 

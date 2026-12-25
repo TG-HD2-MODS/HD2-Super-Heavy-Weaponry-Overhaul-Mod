@@ -18,10 +18,10 @@ These are concept models. They are being rebuilt at finished quality.
 
 | Part | What it is | Status |
 |---|---|---|
-| [Shipyard](shipyard/README.md) | A ship menu in Ship Management. It swaps the inside of the Super Destroyer for another ship, and sells ships | Pre-Release Build 3, not run in game |
+| [Shipyard](https://github.com/TG-HD2-MODS/HD2-Shipyard-Framework) | A ship menu in Ship Management. It swaps the inside of the Super Destroyer for another ship, and sells ships | Pre-Release Build 3, not run in game |
 | [Flagship](ships/flagship/README.md) | A 3,600 m flagship: sixteen rooms, eight hellpod places, a hangar and three orbital strikes | Pre-Release Build 8, not run in game |
 | [Drill Hall](ships/drill-hall/README.md) | A small free ship for testing, and the example to copy for new ships | Pre-Release Build 3, not run in game |
-| [Siegeworks](siegeworks/README.md) | Runs heavy gear from text files: arms that swap weapons, jump jets, timed strikes, bombs that stick, solid walls, extra seats | Pre-Release Build 2, not run in game |
+| [Siegeworks](https://github.com/TG-HD2-MODS/HD2-Siegeworks-Framework) | Runs heavy gear from text files: arms that swap weapons, jump jets, timed strikes, bombs that stick, solid walls, extra seats | Pre-Release Build 2, not run in game |
 | [Super Heavy Gear](gear/super-heavy/README.md) | The mechs, tanks, guns, grenades and strikes | Pre-Release Build 2, not run in game |
 | [Siege Burner](gear/siege-burner/README.md) | One strike with a 60 m deadly radius, as an add-on | Pre-Release Build 1, not run in game |
 
@@ -32,20 +32,17 @@ Flagship and Drill Hall **require** Shipyard. Super Heavy Gear and Siege Burner 
 | Folder | |
 |---|---|
 | `docs/` | [the plan](docs/plan.md), [the tests to do in game](docs/in-game-tests.md), [the look](docs/style.md) and pictures |
-| `shipyard/` | the ship menu and ship swapping, with its source in `src/` |
-| `ships/` | the ships. They are mods without code; [MAKING-A-SHIP.md](shipyard/MAKING-A-SHIP.md) explains how to add one |
-| `siegeworks/` | the gear framework, with its source in `src/` |
-| `gear/` | the gear. These are mods without code; [MAKING-GEAR.md](siegeworks/MAKING-GEAR.md) explains how to add some |
-| `tools/` | `ship.py` makes, checks and packs ships, `hologram.py` draws their previews, `gear.py` checks gear |
-| `tests/` | `run.sh <HellForge source folder>` runs every check outside the game and builds the two DLLs |
+| `ships/` | the ships. They are mods without code; [MAKING-A-SHIP.md](https://github.com/TG-HD2-MODS/HD2-Shipyard-Framework/blob/main/MAKING-A-SHIP.md) explains how to add one |
+| `gear/` | the gear. These are mods without code; [MAKING-GEAR.md](https://github.com/TG-HD2-MODS/HD2-Siegeworks-Framework/blob/main/MAKING-GEAR.md) explains how to add some |
+| `tests/` | `run.sh <HellForge source folder> <Shipyard clone> <Siegeworks clone>` runs every check outside the game |
 | `art/` | the models of the flagship's outside, and the Blender scripts for the flagship and the gear |
 
-`shipyard.dll` and `siegeworks.dll` are not in the repo. `tests/run.sh` builds them.
+The two frameworks have repos of their own: [Shipyard](https://github.com/TG-HD2-MODS/HD2-Shipyard-Framework) for the ships and [Siegeworks](https://github.com/TG-HD2-MODS/HD2-Siegeworks-Framework) for the gear. Their source, tools and tests are there.
 
 ## Credits
 
 - Made by TG.
-- Shipyard is built on the [Developer Section](https://github.com/riggs11/deck-crew-developer-section) by **Riggs**, its original author, and the **Deck Crew Modding Team**: standing on solid floors and walls, the teleport, moving the ship's stations, and places that open menus. This is a modified version of those parts, not the original. See [LICENSE](shipyard/LICENSE) and [NOTICE](shipyard/NOTICE). The solid walls in Siegeworks come from it too.
+- Shipyard is built on the [Developer Section](https://github.com/riggs11/deck-crew-developer-section) by **Riggs**, its original author, and the **Deck Crew Modding Team**: standing on solid floors and walls, the teleport, moving the ship's stations, and places that open menus. This is a modified version of those parts, not the original. See [LICENSE](https://github.com/TG-HD2-MODS/HD2-Shipyard-Framework/blob/main/LICENSE) and [NOTICE](https://github.com/TG-HD2-MODS/HD2-Shipyard-Framework/blob/main/NOTICE). The solid walls in Siegeworks come from it too.
 - How a mech leaves the ground was learned from [EXOLab](https://www.nexusmods.com/helldivers2/mods/18972).
 - The stencil lettering on the gear is Saira Stencil One by Omnibus-Type, under the [SIL Open Font License](art/gear/source/stencil-OFL.txt).
 - Runs on HellForge.
