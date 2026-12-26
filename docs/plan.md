@@ -46,20 +46,23 @@ The order is a proposal. Steps 1 and 2 don't depend on each other and run side b
 - ✓ One gun, one mech and one tank at finished quality
 - ✓ The other 30 in the same style
 - ○ Changes after looking at all 33
-- ○ Bring each one down to a triangle count the game can carry, with the game's own paint material
+- ✓ Bring each one down to a triangle count the game can carry, with the game's own paint material
 
 **Done when** the first three are approved. The rest follow in the order of steps 3 to 5.
 
 ### 3. First gear build ▶
 
-All of the gear, with the look of what it is based on, so it doesn't wait for step 2.
+All of the gear. The first builds wore the look of what they are based on; Build 7 has our own models.
 
 - ✓ [Siegeworks](https://github.com/TG-HD2-MODS/HD2-Siegeworks-Framework), our framework for what HellForge has no call for
 - ✓ [Super Heavy Gear](../gear/super-heavy/README.md): 22 stratagems, eight guns and grenades and a booster, under a "Super Heavy" heading
 - ✓ [Siege Burner](../gear/siege-burner/README.md), as a separate add-on
-- ○ See that all of it is added and nothing is refused ([the test](in-game-tests.md#the-gear-first-test))
+- ✓ See that all of it is added and nothing is refused: 157 of 157 with Build 7 ([the test](in-game-tests.md#the-gear-first-test))
 - ○ Try it piece by piece and fix the numbers
-- ○ New models put in as they are finished
+- ✓ Our own models for the guns, grenades, mechs, tanks, turrets, packs and the dropship
+- ○ See each model in the game, with its animations
+- ○ **Next gear build:** the Heavy Dropship brings all of our mechs and tanks in place of the Pelican, drops them and leaves, without the 45 seconds of cover. Heavy Dropship: Bastion and Heavy Dropship: Cover stay as they are
+- ○ Models for what still has the game's look: the tank cannon's shell pack, the Land Fortress's bow gun and deck guns, the Siege Burner
 
 **Done when** each one is fun, strong and clearly pays for its strength.
 
@@ -188,7 +191,6 @@ HellForge lets only owners of a premium item use what is built on it, and that l
 
 ## Known limits and risks
 
-- **Looks:** the gear wears the look of what it is made from until lighter versions of our models are in.
 - **Extra seats:** manned guns on a moving tank are something the game never does itself. The first test shows whether the gunner rides along.
 - **Mechs:** the game has room for 6 more mech types, and we use 4.
 - **Launch and return scenes** are made for the normal ship and may look wrong from the flagship.
