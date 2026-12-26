@@ -16,11 +16,20 @@ The ship has had its first run in the game. The gear has not run yet.
 
 **2026-12-25, Shipyard Build 6, Flagship Build 10.** The game crashed five seconds after the player was aboard. The cause was Shipyard's list of the units in the ship's world (`survey:`): some of the game's units have no place, and asking one for it crashed the game. Fixed in Build 7. Up to there the log shows all 16 rooms, 509 solid boxes, 16 glows and 240 lamps up in about a second, the stations moved, and the Pelican, Eagle One and the Buzzard in the hangar.
 
+**2026-12-25, Shipyard Build 7, Flagship Build 10.** Eight minutes, closed normally, no crash. The log shows:
+
+- All 16 rooms with 16 glows and 240 lamps up twice, and the three aircraft in the hangar.
+- About 115 to 125 frames a second aboard, worked out from HellForge's own once-a-frame counts. Short stutters would not show in that.
+- The galactic map opened and closed three times from the Flagship, 1,513 units of the old ship sunk and put back each time. An operation was chosen there. No mission was launched.
+- The list of units came out: 5,337 of 476 kinds. The hull is `content/env_ship/hangar/se_destroyer_shiphub` (E16FE7E3D573D361) at 0 0 20, one of it, with `shiphub_collision` at 7.5 -4 14 and its support cannons as units of their own. Crew, weapons, stratagem props and parked vehicles were not among the units that were sunk.
+- Bug: from the hellpods below, "Go back up" failed five times in 7.5 seconds, and the ship was put away. Picking it again worked. The log does not say why. Three of the five tries fell while Shipyard's menu was open. Build 8 does not try while a menu is open, tries for longer and logs where the player is.
+- The player asked for a larger war table of the Flagship's own, in the place of the made-up one on the bridge. Shipyard Build 8 and Flagship Build 11.
+
 ## The ship: next test, about ten minutes
 
-With Shipyard Build 7, Flagship Build 10 and Buzzard Port switched on.
+With Shipyard Build 8, Flagship Build 11 and Buzzard Port switched on.
 
-1. Open the galactic map from the Flagship, look around, pick a planet, close it. Do the ship's own rooms stay around the map, is anything of the old bridge left in view, and are you back where you stood? Once more on the Drill Hall. The log says `map: open` with how many units of the old ship went out of sight, and `map: closed`.
+1. The large war table on the bridge. Is the planet's hologram over it, large, and is the game's small table gone? Can you use it from every side? Open the map, look around, zoom out, pick a planet, close it. Does the map fit the table, does the camera glide there and back smoothly, is anything of the old bridge left in view, and is the light in the room the same? Once more on the Drill Hall, which has the game's own table. The log has `table:`, `map:` and `map survey:` lines with the camera's place and timing.
 2. Walk to the hangar. Are the Pelican, Eagle One and the Buzzard there, the right way up, on the floor and inside their 29 by 29 m places? The log names each one.
 3. Stand on a hellpod's place, go down, launch a mission, come back. Are you brought aboard again?
 4. On that mission, call the three orbital strikes: look, damage, spread.
@@ -29,7 +38,7 @@ With Shipyard Build 7, Flagship Build 10 and Buzzard Port switched on.
 7. Walk through all 16 finished rooms. Are the screens lit, the glass see-through and the holograms there? Is anything in the way that you cannot see, or can you walk through something you do see? Does the frame rate hold, the hangar and the gun decks above all? The rooms are 2.6 million triangles and about 372 MB on the graphics card. The log counts the glows that came up, 16 of 16.
 8. Later: switch hellpods to moved aboard and launch once more. The launch scene is the part most likely to look wrong.
 
-Once a session the log also lists every kind of unit in the ship's world (the `survey:` lines). That list shows which one is the Super Destroyer's hull.
+The log also has a `frame rate:` line for every 15 seconds aboard, with where the player was.
 
 ## The gear, first test
 
@@ -53,14 +62,13 @@ If the game closes at the start, leave pieces out with `off.txt` (see the Siegew
 
 ## Checks to make from the logs of that test
 
-- The survey lines: which of the game's hulls is there, and where (names under "Needs the game's files").
 - The purchase ids in the profile are 1401366435 (the 200 medals) and 1516339137 (the 60 super samples).
 - A profile with everything unlocked owns the ship.
 - The strikes' codes don't clash with a stratagem of the game (chosen from memory).
 
 ## Needs the game's files
 
-- **The ship from outside.** The hull model is finished. The unit it has to take the place of is most likely one of these: `content/env_ship/hangar/se_destroyer_shiphub` (E16FE7E3D573D361), `content/objectives/obj_common/ship_hub/ship_destroyer` (A59A0883898E8B0B) or `content/env_space/ships/se_destroyer/se_destroyer` (EC7B25612DC06DD3). The survey tells which. The `outside` word in ship.txt is read but does nothing yet.
+- **The ship from outside.** The hull model is finished. The unit it has to take the place of is `content/env_ship/hangar/se_destroyer_shiphub` (E16FE7E3D573D361), found in the game on 2026-12-25. The `outside` word in ship.txt is read but does nothing yet.
 - Reading the game's ship level (the hall test's other route), only if the rooms by code don't hold up.
 
 ## Needs a second player

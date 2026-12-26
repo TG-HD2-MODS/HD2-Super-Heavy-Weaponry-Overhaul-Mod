@@ -31,7 +31,8 @@ The order is a proposal. Steps 1 and 2 don't depend on each other and run side b
 
 - ✓ Shipyard Build 3, Drill Hall Build 3 and Flagship Build 8, all three seen working in the game on 2026-12-25
 - ✓ Shipyard Build 4 and Flagship Build 9: the Pelican's model asked of the game, Eagle One, the newest hull on the preview and the shop card
-- ▶ Shipyard Build 5: the galactic map opened from a new ship no longer goes to the old bridge. Written and checked outside the game, not seen in it yet
+- ✓ Shipyard Build 5: the galactic map opened from a new ship no longer goes to the old bridge. Opened three times in the game without errors
+- ▶ Shipyard Build 8 and Flagship Build 11: a war table of the Flagship's own, 2.4 times as large, with the planet's hologram and the galactic map over it. Written and checked outside the game, not seen in it yet
 - ✓ Fly both ships: menu, solid floor, stations, going back
 - ○ The three aircraft in the hangar ([the test](in-game-tests.md))
 - ○ A mission from the Flagship and back, with its three strikes
@@ -68,7 +69,7 @@ All of the gear, with the look of what it is based on, so it doesn't wait for st
 - ✓ Eagle One in the hangar, not seen in the game yet
 - ✓ The Spinal Lance and Final Protocol strikes (in Super Heavy Gear, so any ship can call them)
 - ○ Set the price and the name
-- ▶ The 16 rooms at finished quality, with lit screens, holograms and glass: Flagship Build 10 with Shipyard Build 7, not seen in the game yet
+- ✓ The 16 rooms at finished quality, with lit screens, holograms and glass: Flagship Build 10 with Shipyard Build 7, flown at about 115 to 125 frames a second
 - ○ Give the newer rooms something to do
 - ○ Two-player test: the host's ship, moved stations, late joiners
 

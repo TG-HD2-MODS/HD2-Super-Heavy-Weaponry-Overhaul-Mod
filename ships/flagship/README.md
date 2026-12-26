@@ -1,6 +1,6 @@
 # Flagship
 
-Pre-Release Build 10
+Pre-Release Build 11
 
 A ship for the Shipyard mod, which it **requires** (Pre-Release Build 6 or newer). For HellForge 0.6.0-nightly.20261221.
 

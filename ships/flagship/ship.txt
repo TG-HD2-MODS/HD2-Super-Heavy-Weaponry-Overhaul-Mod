@@ -48,6 +48,9 @@ barrage 1 18 0.15 0
 area 130 4
 cooldown 200
 
+# The war table on the bridge is the ship's own: 2.4 times as large as the game's, its top 1.16 m over the floor.
+table 2.4 1.16
+
 # >>> rooms (written by ship.py)
 look tg/flagship/armory
 look tg/flagship/barracks
@@ -591,7 +594,7 @@ solid 47 -68 -0.5 2 4 0.5
 solid 47 -72.5 3 2 0.5 3
 solid 47 -63.5 3 2 0.5 3
 spawn 0 4 0
-station war_table 0 10.8 0
+station war_table 0 15 0
 station armory -27.8 -24 0
 station ship_management 30 -12.4 0.25
 station loadout 0 -104.8 -4
