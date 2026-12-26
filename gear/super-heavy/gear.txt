@@ -78,6 +78,32 @@ round lance 133
   set ProjectileSettings.lifetime 0.1
   set ProjectileSettings.gravity 0
 
+# ---------------------------------------------------------------- dropship
+
+flight_plan dropship_guns PELICAN_TURRET
+  flight 0 0 0 0 0 0.15 2000
+part dropship_turret PELICAN_TURRET
+  named "M30"
+  title "Twin Chin Guns"
+  flies @dropship_guns
+  set ProjectileWeapon.projectile @ac30
+  set ProjectileWeapon.fire_rate.1 260
+  set WeaponMagazine.capacity 2000
+  set WeaponData.recoil_climb_horizontal 0
+  set WeaponData.recoil_climb_vertical 0
+  untag NO_KILL_CREDIT
+flight_plan dropship_flight PELICAN_TRANSPORT
+  flight 45 25 35 1 0 0 0
+part dropship PELICAN_TRANSPORT
+  title "Heavy Dropship"
+  flies @dropship_flight
+  mount 0 @dropship_turret
+
+# The Heavy Dropship brings our mechs and tanks, drops them and leaves: no chin gun and no circling, unlike the two dropship calls.
+part cargo_dropship PELICAN_TRANSPORT
+  own_look @dropship
+  title "Heavy Dropship"
+
 # ---------------------------------------------------------------- mechs
 
 part howitzer_gun 0xE5F64DCC3BFE9DD1
@@ -101,6 +127,7 @@ part heavy_rotary 0x08F6089289C83D22
   set ProjectileWeapon.fire_rate.1 420
   set WeaponMagazine.capacity 700
 part howitzer_mech EXO45_PATRIOT_EXOSUIT
+  view 4.5 1.8 1.25
   named "EXO-155"
   title "Bulwark Exosuit"
   about "A walker built around a 155mm howitzer. It plants its feet for every shell."
@@ -114,7 +141,7 @@ call howitzer_mech_call EXO45_PATRIOT
   code LURDDR
   cooldown 600
   uses 2
-  drops @howitzer_mech PELICAN_TRANSPORT
+  drops @howitzer_mech @cargo_dropship
 
 hurt jump_cannon_hurt 643 0.8
 blast jump_cannon_blast 267
@@ -145,6 +172,7 @@ part jump_left 0xE5F64DCC3BFE9DD1
   swap "LASER BOLT" @jump_bolt 2.2 60
   swap_key 1 1.2
 part jump_mech EXO45_PATRIOT_EXOSUIT
+  view 3 1 1.15
   named "EXO-90"
   title "Grasshopper Exosuit"
   about "Three weapons on each arm and two thrusters on its back."
@@ -158,7 +186,7 @@ call jump_mech_call EXO45_PATRIOT
   code LUUDRU
   cooldown 600
   uses 2
-  drops @jump_mech PELICAN_TRANSPORT
+  drops @jump_mech @cargo_dropship
 
 part minigun_left 0xE5F64DCC3BFE9DD1
   named "M12"
@@ -182,6 +210,7 @@ part minigun_right 0x08F6089289C83D22
   scale WeaponData.vertical_spread 1.4
   brace 0.25
 part minigun_mech EXO45_PATRIOT_EXOSUIT
+  view 3 1 1.15
   named "EXO-12"
   title "Thresher Exosuit"
   about "An eight-barrel minigun on each arm."
@@ -195,7 +224,7 @@ call minigun_mech_call EXO45_PATRIOT
   code LURRLL
   cooldown 600
   uses 2
-  drops @minigun_mech PELICAN_TRANSPORT
+  drops @minigun_mech @cargo_dropship
 
 part flame_arm 0xE5F64DCC3BFE9DD1
   named "F-155"
@@ -212,6 +241,7 @@ part lance_arm 0x08F6089289C83D22
   set ProjectileWeapon.fire_rate.1 420
   set WeaponMagazine.capacity 700
 part flame_mech EXO45_PATRIOT_EXOSUIT
+  view 3 1 1.15
   named "EXO-66"
   title "Furnace Exosuit"
   about "One arm throws burning fuel, the other melts armor."
@@ -224,28 +254,10 @@ call flame_mech_call EXO45_PATRIOT
   code LUDDRR
   cooldown 540
   uses 2
-  drops @flame_mech PELICAN_TRANSPORT
+  drops @flame_mech @cargo_dropship
 
-# ---------------------------------------------------------------- dropship
+# ---------------------------------------------------------------- dropship calls
 
-flight_plan dropship_guns PELICAN_TURRET
-  flight 0 0 0 0 0 0.15 2000
-part dropship_turret PELICAN_TURRET
-  named "M30"
-  title "Twin Chin Guns"
-  flies @dropship_guns
-  set ProjectileWeapon.projectile @ac30
-  set ProjectileWeapon.fire_rate.1 260
-  set WeaponMagazine.capacity 2000
-  set WeaponData.recoil_climb_horizontal 0
-  set WeaponData.recoil_climb_vertical 0
-  untag NO_KILL_CREDIT
-flight_plan dropship_flight PELICAN_TRANSPORT
-  flight 45 25 35 1 0 0 0
-part dropship PELICAN_TRANSPORT
-  title "Heavy Dropship"
-  flies @dropship_flight
-  mount 0 @dropship_turret
 call dropship_tank_call TD220_BASTION_MK_XVI
   title "Heavy Dropship: Bastion"
   about "A Bastion under the belly of an armed dropship, which stays for 45 seconds and covers the landing."
@@ -279,6 +291,7 @@ part twin_cannon 0x1FA1F596769225C2
   set WeaponData.horizontal_spread 14
   set WeaponData.vertical_spread 4
 part siege_tank TD220_BASTION_MK_XVI
+  view 3 1 1.15
   named "TD-440"
   title "Phalanx"
   about "Two cannons behind one shield, and ammo racks at the back."
@@ -292,7 +305,7 @@ call siege_tank_call TD220_BASTION_MK_XVI
   code LRDDUU
   cooldown 720
   uses 1
-  drops @siege_tank PELICAN_TRANSPORT
+  drops @siege_tank @cargo_dropship
 
 hurt giant_hurt 444 0.9
 blast giant_blast 94
@@ -307,6 +320,7 @@ part giant_gun 0x1FA1F596769225C2
   scale ProjectileWeapon.fire_rate.1 0.5
   scale WeaponReload.duration 1.8
 part heavy_bastion TD220_BASTION_MK_XVI
+  view 3 1 1.15
   named "TD-660"
   title "Bastion Magna"
   about "A Bastion with one giant gun."
@@ -320,7 +334,7 @@ call heavy_bastion_call TD220_BASTION_MK_XVI
   code LRDUDL
   cooldown 900
   uses 1
-  drops @heavy_bastion PELICAN_TRANSPORT
+  drops @heavy_bastion @cargo_dropship
 
 hurt arc_hurt 445 0.8
 blast arc_blast 176
@@ -341,6 +355,7 @@ part rocket_boxes 0x1FA1F596769225C2
   set WeaponData.horizontal_spread 30
   set WeaponData.vertical_spread 20
 part rocket_tank TD220_BASTION_MK_XVI
+  view 4 1.5 1.15
   named "TD-24"
   title "Hailstorm"
   about "Two boxes of rockets that fly in an arc."
@@ -353,7 +368,7 @@ call rocket_tank_call TD220_BASTION_MK_XVI
   code LRULUR
   cooldown 720
   uses 1
-  drops @rocket_tank PELICAN_TRANSPORT
+  drops @rocket_tank @cargo_dropship
 
 # The land fortress: a Bastion with three manned guns on its decks, each a seat of its own, next to the four the tank has.
 # The left and right gun stand on the decks beside the turret, the rear one on the deck behind it.
@@ -395,6 +410,7 @@ part fortress_rear 0xA970CBA66FBEAA11
   set WeaponMagazine.capacity 700
   scale Health.health 2
 part fortress TD220_BASTION_MK_XVI
+  view 5 2 1.2
   named "TD-1000"
   title "Land Fortress"
   about "Twin cannons, a bridge gun, and three manned guns on its decks."
@@ -413,7 +429,7 @@ call fortress_call TD220_BASTION_MK_XVI
   code LRDRDR
   cooldown 1200
   uses 1
-  drops @fortress PELICAN_TRANSPORT
+  drops @fortress @cargo_dropship
 
 # ---------------------------------------------------------------- support weapons
 

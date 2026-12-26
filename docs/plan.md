@@ -61,7 +61,9 @@ All of the gear. The first builds wore the look of what they are based on; Build
 - ○ Try it piece by piece and fix the numbers
 - ✓ Our own models for the guns, grenades, mechs, tanks, turrets, packs and the dropship
 - ○ See each model in the game, with its animations
-- ○ **Next gear build:** the Heavy Dropship brings all of our mechs and tanks in place of the Pelican, drops them and leaves, without the 45 seconds of cover. Heavy Dropship: Bastion and Heavy Dropship: Cover stay as they are
+- ▶ The Heavy Dropship brings all of our mechs and tanks in place of the Pelican, drops them and leaves, without the 45 seconds of cover. Written in Build 8, not seen in the game yet
+- ▶ **Its own way to play for each piece:** a signature each, no game gear with other numbers. A few showpieces first, then the rest
+- ○ Later: polish the animations of the hand-held guns
 - ○ Models for what still has the game's look: the tank cannon's shell pack, the Land Fortress's bow gun and deck guns, the Siege Burner
 
 **Done when** each one is fun, strong and clearly pays for its strength.
