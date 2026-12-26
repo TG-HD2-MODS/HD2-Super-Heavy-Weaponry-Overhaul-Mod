@@ -80,11 +80,13 @@ round lance 133
 
 # ---------------------------------------------------------------- mechs
 
-part howitzer_gun 0x1FA1F596769225C2
+part howitzer_gun 0xE5F64DCC3BFE9DD1
   named "M155"
   title "Siege Howitzer"
   set ProjectileWeapon.projectile @he155
+  set ProjectileWeapon.fire_rate.0 20
   set ProjectileWeapon.fire_rate.1 20
+  set ProjectileWeapon.fire_rate.2 20
   set WeaponMagazine.capacity 18
   set WeaponMagazine.starting_magazines 0
   swap "155MM HE" @he155 3 1
@@ -131,17 +133,18 @@ part jump_right 0x08F6089289C83D22
   swap "TANK CANNON" @jump_cannon 2.6 60
   swap "ROCKETS" @jump_rocket 0.7 25
   swap_key 2 1.2
-part jump_left 0x08F6089289C83D22
+part jump_left 0xE5F64DCC3BFE9DD1
   title "Left arm"
   set ProjectileWeapon.projectile @ac30
+  set ProjectileWeapon.fire_rate.0 600
   set ProjectileWeapon.fire_rate.1 600
+  set ProjectileWeapon.fire_rate.2 600
   set WeaponMagazine.capacity 900
-  set WeaponWindUp.wind_up_seconds 0.1
   swap "AUTOCANNON" @ac30 0.4 10
   swap "FLAMETHROWER" @fuel 0.35 8
   swap "LASER BOLT" @jump_bolt 2.2 60
   swap_key 1 1.2
-part jump_mech EXO49_EMANCIPATOR_EXOSUIT
+part jump_mech EXO45_PATRIOT_EXOSUIT
   named "EXO-90"
   title "Grasshopper Exosuit"
   about "Three weapons on each arm and two thrusters on its back."
@@ -157,7 +160,18 @@ call jump_mech_call EXO45_PATRIOT
   uses 2
   drops @jump_mech PELICAN_TRANSPORT
 
-part minigun_arm 0x08F6089289C83D22
+part minigun_left 0xE5F64DCC3BFE9DD1
+  named "M12"
+  title "Eight-Barrel Minigun"
+  set ProjectileWeapon.projectile @slug
+  set ProjectileWeapon.fire_rate.0 900
+  set ProjectileWeapon.fire_rate.1 900
+  set ProjectileWeapon.fire_rate.2 900
+  set WeaponMagazine.capacity 2000
+  scale WeaponData.horizontal_spread 1.4
+  scale WeaponData.vertical_spread 1.4
+  brace 0.25
+part minigun_right 0x08F6089289C83D22
   named "M12"
   title "Eight-Barrel Minigun"
   set ProjectileWeapon.projectile @slug
@@ -171,8 +185,8 @@ part minigun_mech EXO45_PATRIOT_EXOSUIT
   named "EXO-12"
   title "Thresher Exosuit"
   about "An eight-barrel minigun on each arm."
-  mount 0 @minigun_arm
-  mount 1 @minigun_arm
+  mount 0 @minigun_left
+  mount 1 @minigun_right
   scale Health.health 1.25
   scale Rotation.rotation_turn_speed 0.55
 call minigun_mech_call EXO45_PATRIOT
@@ -183,11 +197,13 @@ call minigun_mech_call EXO45_PATRIOT
   uses 2
   drops @minigun_mech PELICAN_TRANSPORT
 
-part flame_arm 0x08F6089289C83D22
+part flame_arm 0xE5F64DCC3BFE9DD1
   named "F-155"
   title "Fuel Thrower"
   set ProjectileWeapon.projectile @fuel
+  set ProjectileWeapon.fire_rate.0 180
   set ProjectileWeapon.fire_rate.1 180
+  set ProjectileWeapon.fire_rate.2 180
   set WeaponMagazine.capacity 240
 part lance_arm 0x08F6089289C83D22
   named "TL-2"
@@ -228,7 +244,6 @@ flight_plan dropship_flight PELICAN_TRANSPORT
   flight 45 25 35 1 0 0 0
 part dropship PELICAN_TRANSPORT
   title "Heavy Dropship"
-  model PELICAN_GUNSHIP
   flies @dropship_flight
   mount 0 @dropship_turret
 call dropship_tank_call TD220_BASTION_MK_XVI
@@ -340,8 +355,14 @@ call rocket_tank_call TD220_BASTION_MK_XVI
   uses 1
   drops @rocket_tank PELICAN_TRANSPORT
 
-# The land fortress: a Bastion with three manned guns on the roof, each a seat of its own, next to the four the tank has.
-# The roof is 2 m above the node, 4 m wide and flat from 1.2 to 4.5 m behind it.
+# The land fortress: a Bastion with three manned guns on its decks, each a seat of its own, next to the four the tank has.
+# The left and right gun stand on the decks beside the turret, the rear one on the deck behind it.
+part fortress_guns 0x1FA1F596769225C2
+  named "M90-2"
+  title "Twin 90mm Cannons"
+  set ProjectileWeapon.projectile @twin_shell
+  set WeaponData.horizontal_spread 14
+  set WeaponData.vertical_spread 4
 part fortress_bridge 0x439F9E65C18567DA
   title "Bridge Gun"
   set ProjectileWeapon.projectile @slug
@@ -376,19 +397,19 @@ part fortress_rear 0xA970CBA66FBEAA11
 part fortress TD220_BASTION_MK_XVI
   named "TD-1000"
   title "Land Fortress"
-  about "Twin cannons, a bridge gun, and three manned guns on the roof."
-  mount 0 @twin_cannon
+  about "Twin cannons, a bridge gun, and three manned guns on its decks."
+  mount 0 @fortress_guns
   mount 1 @fortress_bridge
-  seat 2 @fortress_left attach -1.5 -1.7 2.05 90
-  seat 3 @fortress_right attach 1.5 -1.7 2.05 -90
-  seat 4 @fortress_rear attach 0 -3.7 2.05 180
+  seat 2 @fortress_left attach -1.76 -1.46 1.36 90
+  seat 3 @fortress_right attach 1.76 -1.46 1.36 -90
+  seat 4 @fortress_rear attach 0 -5.25 1.25 180
   scale Health.health 2.2
   set Health.armor 5
   scale VehicleMotion.steering_response_speed 0.35
   feeds 9 15 0.5 16
 call fortress_call TD220_BASTION_MK_XVI
   title "Land Fortress"
-  about "The heaviest thing on tracks, with places for seven: the tank's four and three manned guns on its roof. It hands out ammo, barely turns, and there is one for each mission."
+  about "The heaviest thing on tracks, with places for seven: the tank's four and three manned guns on its decks. It hands out ammo, barely turns, and there is one for each mission."
   code LRDRDR
   cooldown 1200
   uses 1

@@ -44,7 +44,14 @@ The log also has a `frame rate:` line for every 15 seconds aboard, with where th
 
 Separate from the ship. Siegeworks and Super Heavy Gear only.
 
-First, the five guns, new in Siegeworks Pre-Release Build 4 and Super Heavy Gear Pre-Release Build 6. (Build 5 never loaded: it asked for animations under names the game does not have.) For each: is it our model, in the armory and in the hands? Do both hands sit on it, does aiming look over its rail, does the flash come from the tip of its barrel? Reload once: the box, drum and shells should move with the hands, and the Sawn-Off should break open.
+First, the models, new in Siegeworks Pre-Release Build 5 and Super Heavy Gear Pre-Release Build 7. (Super Heavy Gear Build 5 never loaded: it asked for animations under names the game does not have.)
+
+- Guns: is it our model, in the armory and in the hands? Do both hands sit on it, does aiming look over its rail, does the flash come from the tip of its barrel? Reload once: the box, drum and shells should move with the hands, and the Sawn-Off should break open.
+- Mechs: do the legs walk without sliding apart (the Bulwark has four), do the arms aim, does the flash come from the barrels? Do the miniguns spin, does the Grasshopper's drum turn when 1 or 2 is pressed, and do its flames show only while it jumps?
+- Tanks: do the wheels and tracks turn, does the turret sit on its ring, do the barrels go up and down without leaving it?
+- Dropship: do the engines tilt together, does the flame come out of the front pair, do the claws let go, do the chin guns hang under the nose and aim?
+- Emplacements: is the gunner in the seat with the hands on the grips? Mortar: does the tube tip and kick?
+- Packs: does the Ammo Hauler lose its outer boxes as well when it hands out ammo?
 
 1. Start the game, go to the ship and stop there. The log of Siegeworks should say how many things were added, with no `NOT` and no `REFUSED`. This one step tells the most: whatever HellForge refuses is named with its reason.
 2. Is the heading SUPER HEAVY on the stratagem screen, and are the guns and grenades in the armory?
@@ -53,8 +60,8 @@ First, the five guns, new in Siegeworks Pre-Release Build 4 and Super Heavy Gear
 5. The Grasshopper mech: does Space lift it, how high, does it land on its feet, do 1 and 2 swap?
 6. The Phalanx and the dropship. Then the shield wall: does it stop you, an enemy, a bullet?
 7. The Land Fortress, best with a friend at the wheel:
-   - Do three guns stand on the roof, one facing left, one right, one back? The log says `seat ready` for each, and how far off it was.
-   - Can you reach the prompt of each gun from the roof or the ground, get in, aim and fire, and get out again?
+   - Do three guns stand on the decks, one facing left, one right, one back? The log says `seat ready` for each, and how far off it was.
+   - Can you reach the prompt of each gun from the deck or the ground, get in, aim and fire, and get out again?
    - Drive with someone on a gun. Do gun and gunner come along, and does the tank still move and steer as it should?
    - Does firing past the hull hurt the tank? What happens to the guns and the gunner when the tank blows up?
 

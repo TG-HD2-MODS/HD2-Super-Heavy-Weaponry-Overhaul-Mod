@@ -22,7 +22,7 @@ These are concept models. They are being rebuilt at finished quality.
 | [Flagship](ships/flagship/README.md) | A 3,600 m flagship: sixteen rooms, eight hellpod places, a hangar and three orbital strikes | Pre-Release Build 11. Build 10 works in the game |
 | [Drill Hall](ships/drill-hall/README.md) | A small free ship for testing, and the example to copy for new ships | Pre-Release Build 3, works in the game |
 | [Siegeworks](https://github.com/TG-HD2-MODS/HD2-Siegeworks-Framework) | Runs heavy gear from text files: arms that swap weapons, jump jets, timed strikes, bombs that stick, solid walls, extra seats, weapons with their own model and moving parts | Pre-Release Build 4, loads in game |
-| [Super Heavy Gear](gear/super-heavy/README.md) | The mechs, tanks, guns, grenades and strikes | Pre-Release Build 6, not yet run in the game |
+| [Super Heavy Gear](gear/super-heavy/README.md) | The mechs, tanks, guns, grenades and strikes | Pre-Release Build 7, not yet run in the game |
 | [Siege Burner](gear/siege-burner/README.md) | One strike with a 60 m deadly radius, as an add-on | Pre-Release Build 1, not run in game |
 
 Flagship and Drill Hall **require** Shipyard. Super Heavy Gear and Siege Burner **require** Siegeworks. Everything targets HellForge 0.6.0-nightly.20261221 (SDK 23, game build 25480438). In co-op everyone needs the same mods.

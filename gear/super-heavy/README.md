@@ -1,6 +1,6 @@
 # Super Heavy Gear
 
-Pre-Release Build 6
+Pre-Release Build 7
 
 Mechs, tanks, support weapons, emplacements, guns, grenades and strikes that hit harder than normal gear, and pay for it by being slow, heavy or short on ammo.
 
@@ -21,7 +21,7 @@ They stand under their own heading, SUPER HEAVY.
 | **Phalanx Siege Tank** | ← → ↓ ↓ ↑ ↑ | 12:00 | 1 | Both cannons fire at once. The racks at its back hand ammo to anyone standing within 7 m, twelve times. It steers slowly. |
 | **Bastion Magna** | ← → ↓ ↑ ↓ ← | 15:00 | 1 | A 203mm gun and thicker armor on a Bastion. It loads and steers at half the speed, and there is one for each mission. |
 | **Hailstorm Rocket Tank** | ← → ↑ ← ↑ → | 12:00 | 1 | Rockets in an arc, 24 to a load, for what stands behind cover. The rockets do not arm within 15 m, and the armor is thin. |
-| **Land Fortress** | ← → ↓ → ↓ → | 20:00 | 1 | The heaviest thing on tracks, with places for seven: the tank's four and three manned guns on its roof. It hands out ammo, barely turns, and there is one for each mission. |
+| **Land Fortress** | ← → ↓ → ↓ → | 20:00 | 1 | The heaviest thing on tracks, with places for seven: the tank's four and three manned guns on its decks. It hands out ammo, barely turns, and there is one for each mission. |
 | **Shoulder Tank Cannon** | ← ← → ↑ ↓ ↓ | 8:00 | any | A Recoilless Rifle that fires the Bastion's shell. Three shells, and half again the time to load. |
 | **Gatling Autocannon** | ← ← → ↓ ↑ → | 8:00 | any | Autocannon rounds at 380 a minute. You stand still while it fires, it holds 90, and you carry two spare belts at most. |
 | **Heavy Laser** | ← ← → ← ↑ ↓ | 8:00 | any | Nearly twice the damage of a Laser Cannon. It overheats twice as fast and has only two heat sinks. |
@@ -56,8 +56,8 @@ They stand under their own heading, SUPER HEAVY.
 
 ## Known limits
 
-- The five guns have models of their own since this build. The grenades and everything a stratagem brings still wear the look of the gear they are made from; the models in [the pictures](../../docs/pictures/gear) follow.
-- The three roof guns of the Land Fortress can't be reloaded.
+- Guns, grenades, tanks, mechs, turrets, packs and the dropship all have models of their own since this build. The shell pack of the Shoulder Tank Cannon, the Land Fortress's bow gun and its three deck guns still wear the look of the gear they are made from.
+- The three deck guns of the Land Fortress can't be reloaded.
 - Everything is made from free gear, so nobody needs a warbond for it.
 
 ## Credits
