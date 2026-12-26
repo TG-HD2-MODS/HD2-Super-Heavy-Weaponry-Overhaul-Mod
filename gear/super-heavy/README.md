@@ -1,6 +1,6 @@
 # Super Heavy Gear
 
-Pre-Release Build 3
+Pre-Release Build 4
 
 Mechs, tanks, support weapons, emplacements, guns, grenades and strikes that hit harder than normal gear, and pay for it by being slow, heavy or short on ammo.
 

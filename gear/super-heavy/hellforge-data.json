@@ -5,10 +5,10 @@
       {"texture": "textures/listed.png", "name": "tg/super_heavy_gear/listed", "format": "bc1"}
     ] },
     { "archives": ["2404fa21fe49c32d"], "resources": [
-      {"type": "unit", "copy": "0x4C786785C79D44E7", "name": "tg.super-heavy-gear/belt_rifle"}
+      {"type": "unit", "copy": "0x6E68194B95D60145", "name": "tg.super-heavy-gear/belt_rifle"}
     ] },
     { "archives": ["695ba4a2683b4ce3"], "resources": [
-      {"type": "unit", "copy": "0x4F749E2EE26F532D", "name": "tg.super-heavy-gear/slug_cannon"}
+      {"type": "unit", "copy": "0x53EEBE75CD6E26DF", "name": "tg.super-heavy-gear/slug_cannon"}
     ] },
     { "archives": ["c5a05d09369d0670"], "resources": [
       {"type": "unit", "copy": "0x46183B50961D1328", "name": "tg.super-heavy-gear/drum_shotgun"}
