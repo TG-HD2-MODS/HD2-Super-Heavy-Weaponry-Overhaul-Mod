@@ -1,10 +1,10 @@
 # Super Heavy Gear
 
-Pre-Release Build 4
+Pre-Release Build 5
 
 Mechs, tanks, support weapons, emplacements, guns, grenades and strikes that hit harder than normal gear, and pay for it by being slow, heavy or short on ammo.
 
-**Requires [Siegeworks](https://github.com/TG-HD2-MODS/HD2-Siegeworks-Framework).** For HellForge 0.6.0-nightly.20261221. Nothing here has run in the game yet, and the numbers are a first guess.
+**Requires [Siegeworks](https://github.com/TG-HD2-MODS/HD2-Siegeworks-Framework).** For HellForge 0.6.0-nightly.20261221. The gear loads in the game. The numbers are a first guess.
 
 ## Stratagems
 
@@ -56,7 +56,7 @@ They stand under their own heading, SUPER HEAVY.
 
 ## Known limits
 
-- Everything wears the look of the gear it is made from. The models in [the pictures](../../docs/pictures/gear) are not in yet.
+- The five guns have models of their own since this build. The grenades and everything a stratagem brings still wear the look of the gear they are made from; the models in [the pictures](../../docs/pictures/gear) follow.
 - The three roof guns of the Land Fortress can't be reloaded.
 - Everything is made from free gear, so nobody needs a warbond for it.
 
