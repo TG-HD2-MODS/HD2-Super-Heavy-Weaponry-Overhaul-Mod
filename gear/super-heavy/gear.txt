@@ -127,7 +127,7 @@ part jump_right 0x08F6089289C83D22
   set ProjectileWeapon.fire_rate.1 600
   set WeaponMagazine.capacity 900
   set WeaponWindUp.wind_up_seconds 0.1
-  swap "ROTARY CANNON" @slug 0.11 1
+  swap "ROTARY CANNON" @slug 0.1 1
   swap "TANK CANNON" @jump_cannon 2.6 60
   swap "ROCKETS" @jump_rocket 0.7 25
   swap_key 2 1.2
