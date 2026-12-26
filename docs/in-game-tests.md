@@ -14,9 +14,11 @@ The ship has had its first run in the game. The gear has not run yet.
 - The galactic map, opened from a new ship, took the camera down to the map on the old bridge. Shipyard Build 5 brings the new ship down around the map while it is open and takes the old one out of sight.
 - The Buzzard was missing because the Buzzard Port mod was not switched on.
 
+**2026-12-25, Shipyard Build 6, Flagship Build 10.** The game crashed five seconds after the player was aboard. The cause was Shipyard's list of the units in the ship's world (`survey:`): some of the game's units have no place, and asking one for it crashed the game. Fixed in Build 7. Up to there the log shows all 16 rooms, 509 solid boxes, 16 glows and 240 lamps up in about a second, the stations moved, and the Pelican, Eagle One and the Buzzard in the hangar.
+
 ## The ship: next test, about ten minutes
 
-With Shipyard Build 6, Flagship Build 10 and Buzzard Port switched on.
+With Shipyard Build 7, Flagship Build 10 and Buzzard Port switched on.
 
 1. Open the galactic map from the Flagship, look around, pick a planet, close it. Do the ship's own rooms stay around the map, is anything of the old bridge left in view, and are you back where you stood? Once more on the Drill Hall. The log says `map: open` with how many units of the old ship went out of sight, and `map: closed`.
 2. Walk to the hangar. Are the Pelican, Eagle One and the Buzzard there, the right way up, on the floor and inside their 29 by 29 m places? The log names each one.

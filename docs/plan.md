@@ -68,7 +68,7 @@ All of the gear, with the look of what it is based on, so it doesn't wait for st
 - ✓ Eagle One in the hangar, not seen in the game yet
 - ✓ The Spinal Lance and Final Protocol strikes (in Super Heavy Gear, so any ship can call them)
 - ○ Set the price and the name
-- ▶ The 16 rooms at finished quality, with lit screens, holograms and glass: Flagship Build 10 with Shipyard Build 6, not seen in the game yet
+- ▶ The 16 rooms at finished quality, with lit screens, holograms and glass: Flagship Build 10 with Shipyard Build 7, not seen in the game yet
 - ○ Give the newer rooms something to do
 - ○ Two-player test: the host's ship, moved stations, late joiners
 
