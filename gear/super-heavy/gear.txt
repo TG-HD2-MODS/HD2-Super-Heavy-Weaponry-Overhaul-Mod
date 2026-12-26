@@ -40,7 +40,7 @@ round fire155 13
   hits @fire155_blast
   title "155mm incendiary"
 
-# Only dug in: a shell with a bigger charge, and a fire mission of four.
+# Only dug in: a shell with a bigger charge, and a fire mission of five.
 hurt siege155_hurt 445 1.9
   set DamageInfo.demolition 60
 blast siege155_blast 94
@@ -81,7 +81,7 @@ round fuel 280
   set ProjectileSettings.arming_distance 0
 
 # A thermite lance: a bolt that is gone after 25 metres, melts armor and sets fire.
-hurt lance_hurt 227 0.12
+hurt lance_hurt 227 0.35
   set DamageInfo.armor_penetration.0 8
   set DamageInfo.armor_penetration.1 8
   set DamageInfo.armor_penetration.2 7
@@ -185,6 +185,7 @@ part jump_right 0x08F6089289C83D22
   swap "TANK CANNON" @jump_cannon 2.6 60
   swap "ROCKETS" @jump_rocket 0.7 25
   swap_key 2 1.2
+  paced
 part jump_left 0xE5F64DCC3BFE9DD1
   title "Left arm"
   set ProjectileWeapon.projectile @ac30
@@ -195,6 +196,7 @@ part jump_left 0xE5F64DCC3BFE9DD1
   swap "AUTOCANNON" @ac30 0.4 10
   swap "FLAMETHROWER" @fuel 0.35 8
   swap "LASER BOLT" @jump_bolt 2.2 60
+  paced
   swap_key 1 1.2
 hurt slam_hurt 445 0.55
   set DamageInfo.demolition 40
@@ -232,8 +234,8 @@ call jump_mech_call EXO45_PATRIOT
 
 # The miniguns heat up. Above 40% they fire burning slugs, at the top they burst and vent.
 hurt hot_slug_hurt 205 2
-  set DamageInfo.armor_penetration.0 5
-  set DamageInfo.armor_penetration.1 5
+  set DamageInfo.armor_penetration.0 6
+  set DamageInfo.armor_penetration.1 6
 round hot_slug 83
   damage @hot_slug_hurt
   scale ProjectileSettings.velocity 1.2
