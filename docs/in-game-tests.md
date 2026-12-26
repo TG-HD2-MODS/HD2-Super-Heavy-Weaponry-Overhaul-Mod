@@ -44,7 +44,7 @@ The log also has a `frame rate:` line for every 15 seconds aboard, with where th
 
 Separate from the ship. Siegeworks and Super Heavy Gear only.
 
-First, the five guns, new in Siegeworks Pre-Release Build 4 and Super Heavy Gear Pre-Release Build 5. For each: is it our model, in the armory and in the hands? Do both hands sit on it, does aiming look over its rail, does the flash come from the tip of its barrel? Reload once: the box, drum and shells should move with the hands, and the Sawn-Off should break open.
+First, the five guns, new in Siegeworks Pre-Release Build 4 and Super Heavy Gear Pre-Release Build 6. (Build 5 never loaded: it asked for animations under names the game does not have.) For each: is it our model, in the armory and in the hands? Do both hands sit on it, does aiming look over its rail, does the flash come from the tip of its barrel? Reload once: the box, drum and shells should move with the hands, and the Sawn-Off should break open.
 
 1. Start the game, go to the ship and stop there. The log of Siegeworks should say how many things were added, with no `NOT` and no `REFUSED`. This one step tells the most: whatever HellForge refuses is named with its reason.
 2. Is the heading SUPER HEAVY on the stratagem screen, and are the guns and grenades in the armory?
